@@ -3,1248 +3,329 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Dopamine &amp; ADHD — an interactive 3D explainer</title>
-<meta name="description" content="A gentle, interactive 3D explainer of dopamine pathways, ADHD, stimulant timing and food interactions. Educational illustration, simplified. Not medical advice." />
+<title>Put the face together · Dopamine &amp; ADHD</title>
+<meta name="description" content="Finish the jigsaw puzzle to enter the Dopamine & ADHD 3D explainer." />
 <style>
   :root{
-    --cream:#f7f1e6;
-    --cream-2:#fbf7ef;
-    --cream-3:#efe6d6;
-    --slate:#2f3a50;
-    --slate-2:#55607a;
-    --lavender:#c8b8e8;
-    --lavender-d:#8f7bc0;
-    --sage:#a9c6a2;
-    --sage-d:#6f9a68;
-    --peach:#f4bf9f;
-    --peach-d:#d98c66;
-    --blue:#a2b9d3;
-    --blue-d:#6b8db4;
-    --rose:#d9a3ae;
-    --line:#e2d6c2;
-    --shadow:0 10px 30px rgba(77,64,104,.12);
-    --r:22px;
+    --cream:#f7f1e6; --cream-2:#fbf7ef; --cream-3:#efe6d6;
+    --slate:#2f3a50; --slate-2:#55607a;
+    --lavender:#c8b8e8; --lavender-d:#8f7bc0;
+    --sage:#a9c6a2; --peach:#f4bf9f; --blue:#a2b9d3;
+    --line:#e2d6c2; --shadow:0 10px 30px rgba(77,64,104,.14);
     --font: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--cream);color:var(--slate);font-family:var(--font);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--blue-d);text-underline-offset:3px}
-  a:hover{color:var(--lavender-d)}
-  button,select,input{font:inherit;color:inherit}
-  h1,h2,h3{line-height:1.2;margin:0 0 .4em}
-  h1{font-size:clamp(1.5rem,3.2vw,2.2rem);letter-spacing:-.01em}
-  h2{font-size:1.3rem}
-  h3{font-size:1.05rem}
-  p{margin:.35em 0 .8em}
-  .muted{color:var(--slate-2)}
-  .small{font-size:.86rem}
-
-  header.top{padding:18px clamp(14px,3vw,32px) 8px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between}
-  header.top p{margin:0;max-width:60ch}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--cream-2);border:1px solid var(--line);font-size:.85rem}
-
-  .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:18px;padding:8px clamp(10px,2.4vw,28px) 24px;align-items:start}
-  .stage{position:sticky;top:12px;height:min(78vh,760px);border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fbf6ee 0%,#f3ebdd 70%,#ede2d0 100%);box-shadow:var(--shadow);border:1px solid var(--line);touch-action:none}
-  #c{display:block;width:100%;height:100%;transition:opacity .35s ease}
-  #c.fade{opacity:.15}
-  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-  .lbl{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--line);background:rgba(251,247,239,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px 5px 10px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(77,64,104,.10);display:flex;align-items:center;gap:7px;transition:box-shadow .2s ease;will-change:transform}
-  .lbl .dot{width:10px;height:10px;border-radius:50%;flex:none}
-  .lbl:hover,.lbl.active{box-shadow:0 0 0 3px rgba(200,184,232,.55),0 6px 18px rgba(77,64,104,.16)}
-  .anchor{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--slate-2);opacity:.55;pointer-events:none}
-  .stage-ui{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}
-  .stage-ui > *{pointer-events:auto}
-  .badge{padding:7px 14px;border-radius:999px;background:rgba(251,247,239,.92);border:1px solid var(--line);font-weight:700;font-size:.85rem;box-shadow:0 4px 14px rgba(77,64,104,.08)}
-  .badge.sim{background:#efe6f8;border-color:#d8cbee}
-  .stage-btns{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{border:1px solid var(--line);background:var(--cream-2);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;font-size:.9rem;transition:background .2s, transform .15s, box-shadow .2s;box-shadow:0 3px 10px rgba(77,64,104,.07)}
+  html,body{margin:0;height:100%;background:var(--cream);color:var(--slate);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+  button{font:inherit;color:inherit}
+  a{color:var(--lavender-d)}
+  header{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px clamp(10px,2.5vw,24px);pointer-events:none}
+  header > *{pointer-events:auto}
+  .title h1{margin:0;font-size:clamp(1.05rem,2.6vw,1.6rem);line-height:1.15}
+  .title p{margin:2px 0 0;font-size:clamp(.78rem,1.8vw,.95rem);color:var(--slate-2)}
+  .controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .btn{border:1px solid var(--line);background:var(--cream-2);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:.85rem;box-shadow:0 3px 10px rgba(77,64,104,.07);transition:background .2s, transform .15s;text-decoration:none;color:var(--slate)}
   .btn:hover{background:#f3ecdf}
   .btn:active{transform:scale(.97)}
-  .btn.primary{background:var(--lavender);border-color:#b7a4dd}
-  .btn.primary:hover{background:#bcaae2}
   .btn[aria-pressed="true"]{background:var(--lavender);border-color:#b7a4dd}
-  .btn:focus-visible,.tab:focus-visible,.seg button:focus-visible,.cell:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.lbl:focus-visible{outline:3px solid var(--blue-d);outline-offset:2px}
-  .hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.8rem;padding:6px 14px;border-radius:999px;background:rgba(251,247,239,.85);border:1px solid var(--line);pointer-events:none;transition:opacity .6s;white-space:nowrap}
-  .infocard{position:absolute;left:12px;right:12px;bottom:12px;max-width:520px;margin:0 auto;background:rgba(251,247,239,.97);border:1px solid var(--line);border-radius:20px;padding:14px 44px 12px 16px;box-shadow:var(--shadow);transform:translateY(12px);opacity:0;pointer-events:none;transition:all .3s ease}
-  .infocard.show{transform:none;opacity:1;pointer-events:auto}
-  .infocard h3{margin-bottom:2px}
-  .infocard p{margin:.2em 0;font-size:.95rem}
-  .x{position:absolute;right:10px;top:8px;border:none;background:transparent;font-size:1.4rem;cursor:pointer;width:34px;height:34px;border-radius:50%;color:var(--slate-2)}
-  .x:hover{background:var(--cream-3)}
-  #captions{position:absolute;inset:0;display:none;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;pointer-events:none}
-  #captions.show{display:grid}
-  #captions > div{border:1px dashed rgba(143,123,192,.35);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;align-items:flex-start}
-  #captions .cap{background:rgba(251,247,239,.92);border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-weight:700;font-size:.8rem}
-  #captions .capnote{font-size:.72rem;font-weight:600;background:rgba(251,247,239,.85);border-radius:10px;padding:3px 8px;color:var(--slate-2);max-width:95%}
-
-  .panel{background:var(--cream-2);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
-  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;background:var(--cream-3)}
-  .tab{border:none;background:transparent;border-radius:16px;padding:10px 6px;cursor:pointer;font-weight:700;font-size:.85rem;line-height:1.2;color:var(--slate-2);transition:background .2s,color .2s}
-  .tab .n{display:block;font-size:.72rem;opacity:.8}
-  .tab[aria-selected="true"]{background:var(--cream-2);color:var(--slate);box-shadow:0 3px 10px rgba(77,64,104,.08)}
-  .tabpanel{padding:18px 20px 22px;display:none;animation:rise .35s ease}
-  .tabpanel.active{display:block}
-  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .chips{display:grid;gap:10px;margin:12px 0}
-  .chip{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--cream);border-radius:18px;padding:12px 14px;cursor:pointer;transition:box-shadow .2s, transform .15s}
-  .chip:hover{transform:translateY(-1px)}
-  .chip.active{box-shadow:0 0 0 3px rgba(200,184,232,.6)}
-  .chip .sw{width:16px;height:16px;border-radius:50%;margin-top:4px;flex:none;box-shadow:0 0 0 4px rgba(0,0,0,0) }
-  .chip b{display:block}
-  .chip span.d{font-size:.9rem;color:var(--slate-2)}
-  .note{border-radius:18px;padding:12px 14px;margin:12px 0;font-size:.95rem;background:#eef3ea;border:1px solid #d4e3cf}
-  .note.lav{background:#f1ecf9;border-color:#ddd2f0}
-  .note.peach{background:#fbeee4;border-color:#f0d4c1}
-  .note.blue{background:#ecf1f7;border-color:#d0dcea}
-  .note > b:first-child{display:block;margin-bottom:2px}
-  .srcbtn{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;cursor:pointer;margin:2px 4px 2px 0}
-  .srcbtn:hover{background:var(--cream-3)}
-  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-
-  .seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--cream-3);border-radius:999px;padding:5px;gap:4px;width:100%;max-width:420px;margin:6px 0 12px}
-  .seg button{border:none;border-radius:999px;padding:12px 10px;background:transparent;font-weight:800;cursor:pointer;color:var(--slate-2);transition:all .25s}
-  .seg button[aria-pressed="true"]{background:var(--cream-2);color:var(--slate);box-shadow:0 3px 10px rgba(77,64,104,.12)}
-  .seg button[aria-pressed="true"].adhd{background:#efe6f8}
-
-  label.fl{display:block;font-weight:700;margin:6px 0 6px}
-  select{width:100%;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--cream);font-weight:700;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--slate-2) 50%),linear-gradient(135deg,var(--slate-2) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
-  .chartwrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:10px 10px 6px;margin:12px 0}
-  .chart{width:100%;height:210px;display:block}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--slate-2);padding:2px 6px 4px}
-  .legend i{display:inline-block;width:18px;height:4px;border-radius:3px;vertical-align:middle;margin-right:6px}
-  .player{display:flex;gap:10px;align-items:center;margin:6px 0}
-  .playbtn{width:48px;height:48px;border-radius:50%;border:1px solid #b7a4dd;background:var(--lavender);cursor:pointer;font-size:1.1rem;flex:none;display:grid;place-items:center}
-  .playbtn:hover{background:#bcaae2}
-  input[type=range]{flex:1;accent-color:var(--lavender-d);height:32px}
-  .readout{font-weight:800;min-width:9.5ch;text-align:right;font-variant-numeric:tabular-nums}
-  .phase{display:inline-block;padding:4px 12px;border-radius:999px;background:#efe6f8;font-weight:700;font-size:.85rem}
-
-  .grid2{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch;margin:10px 0}
-  .grid2 .hd{font-size:.8rem;font-weight:800;color:var(--slate-2);text-align:center;align-self:end}
-  .grid2 .rh{font-size:.8rem;font-weight:800;color:var(--slate-2);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
-  .cell{border:1px solid var(--line);border-radius:18px;padding:12px 10px;background:var(--cream);cursor:pointer;font-weight:700;font-size:.9rem;text-align:left;transition:all .2s;min-height:72px}
-  .cell small{display:block;font-weight:600;color:var(--slate-2);font-size:.78rem}
-  .cell[aria-pressed="true"]{background:#efe6f8;border-color:#cdbde9;box-shadow:0 0 0 3px rgba(200,184,232,.45)}
-
-  section.sources,footer{margin:0 clamp(10px,2.4vw,28px) 18px;padding:20px 22px;background:var(--cream-2);border:1px solid var(--line);border-radius:24px}
-  section.sources ol{padding-left:1.3em;margin:.4em 0}
-  section.sources li{margin:.4em 0;font-size:.95rem;word-break:break-word}
-  footer{background:#efe6f8;border-color:#ddd2f0;text-align:center;font-weight:700}
-  footer p{margin:.2em 0}
-
-  .modal-bg{position:fixed;inset:0;background:rgba(47,58,80,.35);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-  .modal-bg.show{display:flex}
-  .modal{background:var(--cream-2);border-radius:26px;max-width:560px;width:100%;padding:24px 24px 20px;box-shadow:0 20px 60px rgba(47,58,80,.25);border:1px solid var(--line);position:relative;max-height:85vh;overflow:auto;animation:rise .3s ease}
-  .modal ul{padding-left:1.2em;margin:.4em 0}
-  .modal li{margin:.35em 0;word-break:break-word}
-
-  .loadfail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:5}
-  .loadfail.show{display:flex}
-  .loadfail div{max-width:420px;background:var(--cream-2);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow)}
-  @media (max-width: 900px){
-    html,body{font-size:17px}
-    .layout{grid-template-columns:1fr}
-    .stage{position:relative;top:0;height:min(62vh,560px)}
-    .tabs{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none!important;transition:none!important}
-  }
+  .btn:focus-visible{outline:3px solid #6b8db4;outline-offset:2px}
+  .seg{display:inline-flex;background:var(--cream-3);border-radius:999px;padding:3px;gap:2px}
+  .seg .btn{box-shadow:none;border-color:transparent;background:transparent;padding:6px 11px}
+  .seg .btn[aria-pressed="true"]{background:var(--cream-2);border-color:var(--line);box-shadow:0 3px 10px rgba(77,64,104,.1)}
+  #play{position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none}
+  #board{position:absolute;border-radius:14px;background:var(--cream-3);box-shadow:inset 0 0 0 2px var(--line), var(--shadow);overflow:hidden;transition:transform 1.1s cubic-bezier(.6,0,.2,1), opacity .9s ease, border-radius .6s}
+  #ghost{position:absolute;inset:0;background-size:100% 100%;opacity:.16;filter:grayscale(.6) sepia(.25);transition:opacity .4s}
+  #board.peek #ghost{opacity:.5}
+  #board.done #ghost{opacity:1;filter:none}
+  .piece{position:absolute;left:0;top:0;cursor:grab;touch-action:none;filter:drop-shadow(0 3px 5px rgba(77,64,104,.28));will-change:transform;transition:filter .2s}
+  .piece.drag{cursor:grabbing;filter:drop-shadow(0 12px 16px rgba(77,64,104,.35))}
+  .piece.placed{cursor:default;filter:none;pointer-events:none}
+  .piece.snap{animation:snap .35s ease}
+  @keyframes snap{0%{opacity:.7}50%{opacity:1;filter:drop-shadow(0 0 10px rgba(200,184,232,.95))}100%{opacity:1}}
+  #status{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:rgba(251,247,239,.94);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.88rem;box-shadow:var(--shadow);white-space:nowrap}
+  #win{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;pointer-events:none}
+  #win.show{display:flex}
+  #win .msg{background:rgba(251,247,239,.95);border:1px solid var(--line);border-radius:26px;padding:16px 26px;text-align:center;box-shadow:var(--shadow);animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+  #win h2{margin:0 0 4px;font-size:1.6rem}
+  #win p{margin:0;color:var(--slate-2)}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  #confetti{position:fixed;inset:0;z-index:25;pointer-events:none}
+  #portal{position:fixed;z-index:40;border:0;border-radius:24px;background:var(--cream);box-shadow:0 20px 60px rgba(47,58,80,.3);opacity:0;pointer-events:none;transform-origin:center center;transition:all 1.2s cubic-bezier(.65,0,.25,1)}
+  #portal.open{opacity:1;border-radius:0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
 </style>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
 </head>
 <body>
-
-<header class="top">
-  <div>
-    <h1>Dopamine &amp; ADHD, gently explained</h1>
-    <p class="muted">Spin the brain, tap the labels, and watch dopamine travel. Everything here is a simplified, qualitative picture.</p>
+<header>
+  <div class="title">
+    <h1>Put my face back together 🧩</h1>
+    <p>Drag the pieces into the frame. Finish it to enter the Dopamine &amp; ADHD explainer.</p>
   </div>
-  <span class="pill">Educational illustration, simplified · Not medical advice</span>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Difficulty">
+      <button class="btn" data-level="easy" aria-pressed="false">Easy</button>
+      <button class="btn" data-level="medium" aria-pressed="true">Medium</button>
+      <button class="btn" data-level="hard" aria-pressed="false">Hard</button>
+    </div>
+    <button class="btn" id="peek" aria-pressed="false">Peek</button>
+    <button class="btn" id="shuffle">Shuffle</button>
+    <a class="btn" id="skip" href="explainer.html">Skip to the site →</a>
+  </div>
 </header>
 
-<main class="layout">
-  <section class="stage" id="stage" aria-label="3D brain view">
-    <canvas id="c" aria-label="Interactive 3D model of a brain inside a head. Drag to orbit, pinch or scroll to zoom."></canvas>
-    <div id="labels"></div>
-    <div id="captions" aria-hidden="true">
-      <div><span class="cap" data-cap="0"></span><span class="capnote" data-capnote="0"></span></div>
-      <div><span class="cap" data-cap="1"></span><span class="capnote" data-capnote="1"></span></div>
-      <div><span class="cap" data-cap="2"></span><span class="capnote" data-capnote="2"></span></div>
-      <div><span class="cap" data-cap="3"></span><span class="capnote" data-capnote="3"></span></div>
-    </div>
-    <div class="stage-ui">
-      <div class="row" style="gap:6px">
-        <span class="badge" id="modeBadge">Typical brain</span>
-        <span class="badge sim" id="simBadge" hidden>Simplified model</span>
-      </div>
-      <div class="stage-btns">
-        <button class="btn" id="synapseBtn" aria-pressed="false">Synapse view</button>
-        <button class="btn" id="resetBtn" title="Reset camera">Reset view</button>
-      </div>
-    </div>
-    <div class="loadfail" id="loadfail" role="alert"><div><h3>The 3D view couldn’t load</h3><p>This page loads its 3D library (Three.js) from cdn.jsdelivr.net, and that request didn’t succeed. Check your internet connection or any content blocker, then reload. The text, sources and disclaimer below still work.</p><button class="btn primary" onclick="location.reload()">Reload</button></div></div>
-    <div class="hint" id="hint">Drag to spin · pinch or scroll to zoom · tap a label</div>
-    <div class="infocard" id="infocard" role="dialog" aria-live="polite">
-      <button class="x" id="infoX" aria-label="Close">×</button>
-      <h3 id="infoTitle"></h3>
-      <p id="infoText"></p>
-      <div id="infoSrc"></div>
-    </div>
-  </section>
-
-  <aside class="panel">
-    <div class="tabs" role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" aria-selected="true" data-tab="flow" id="tab-flow"><span class="n">1</span>How it flows</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="adhd" id="tab-adhd"><span class="n">2</span>ADHD toggle</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="meds" id="tab-meds"><span class="n">3</span>Medication</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="food" id="tab-food"><span class="n">4</span>Food × meds</button>
-    </div>
-
-    <!-- SECTION 1 -->
-    <div class="tabpanel active" role="tabpanel" data-panel="flow" aria-labelledby="tab-flow">
-      <h2>Where dopamine comes from</h2>
-      <p>Two small clusters deep in the <b>midbrain</b> make dopamine: the <b>substantia nigra</b> and the <b>ventral tegmental area (VTA)</b>. From there it travels along three main pathways. Tap one to highlight it.</p>
-      <div class="chips" id="pathChips"></div>
-      <button class="srcbtn" data-info="pathways">ⓘ Source for the pathways</button>
-      <div class="note lav">
-        <b>Zoom into a synapse</b>
-        A synapse is the tiny gap between two nerve cells. The sending cell releases dopamine, it lands on <b>receptors</b> on the receiving cell, and the <b>dopamine transporter (DAT)</b> pulls it back up to be reused.
-        <div style="margin-top:8px"><button class="btn primary" id="synapseBtn2">Open synapse view</button></div>
-      </div>
-    </div>
-
-    <!-- SECTION 2 -->
-    <div class="tabpanel" role="tabpanel" data-panel="adhd" aria-labelledby="tab-adhd">
-      <h2>Typical brain / ADHD brain</h2>
-      <div class="seg" role="group" aria-label="Brain type">
-        <button id="segTypical" aria-pressed="true">Typical brain</button>
-        <button id="segAdhd" class="adhd" aria-pressed="false">ADHD brain</button>
-      </div>
-      <p id="adhdText">Switch to <b>ADHD brain</b> to see the reward (VTA → nucleus accumbens) and attention (VTA → prefrontal cortex) pathways carry a weaker signal, with fewer particles and a dimmer prefrontal glow.</p>
-      <div class="note blue">
-        <b>What research links this to</b>
-        ADHD is linked to dopamine dysfunction in fronto-limbic areas, including the prefrontal cortex. One imaging study found lower DAT and D2/D3 receptor levels in the nucleus accumbens and midbrain in people with ADHD.
-        <div style="margin-top:6px"><button class="srcbtn" data-info="adhd">ⓘ Sources</button></div>
-      </div>
-      <div class="note peach">
-        <b>“Just low dopamine” is a simplification</b>
-        The old idea that ADHD simply means “low dopamine” is too simple: dopamine signalling can go up in some brain regions and down in others. This view is visual and qualitative; it has no measured numbers.
-      </div>
-    </div>
-
-    <!-- SECTION 3 -->
-    <div class="tabpanel" role="tabpanel" data-panel="meds" aria-labelledby="tab-meds">
-      <h2>Medication: effect over the day</h2>
-      <label class="fl" for="medSel">Choose a medication</label>
-      <select id="medSel" class="medsel"></select>
-      <div class="note blue" id="mechNote"></div>
-      <div class="note" id="timingNote"></div>
-      <div class="chartwrap">
-        <canvas class="chart" id="chart3" aria-label="Effect over the day chart"></canvas>
-        <div class="legend" id="legend3"></div>
-      </div>
-      <div class="player">
-        <button class="playbtn" data-play aria-label="Play">▶</button>
-        <input type="range" class="scrub" min="0" max="14" step="0.05" value="0" aria-label="Hours after taking it" />
-        <span class="readout" data-readout>0.0 h</span>
-      </div>
-      <p><span class="phase" data-phase>Before onset</span></p>
-      <p class="small muted">The brain starts in the ADHD state and moves toward the typical state as the effect rises, then drifts back as it wears off. Curve shapes are illustrative; only the durations in the box above come from the cited sources. No doses are shown or suggested.</p>
-    </div>
-
-    <!-- SECTION 4 -->
-    <div class="tabpanel" role="tabpanel" data-panel="food" aria-labelledby="tab-food">
-      <h2>Eat / don’t eat × medicated / unmedicated</h2>
-      <label class="fl" for="medSel4">Medication for the “medicated” scenes</label>
-      <select id="medSel4" class="medsel"></select>
-      <div class="grid2" role="group" aria-label="Choose a scene">
-        <span></span><span class="hd">Medicated</span><span class="hd">Unmedicated</span>
-        <span class="rh">Fed</span>
-        <button class="cell" data-scene="fed_med" aria-pressed="true">Fed + medicated<small>high-fat meal with dose</small></button>
-        <button class="cell" data-scene="fed_unmed" aria-pressed="false">Fed + unmedicated<small>ADHD baseline</small></button>
-        <span class="rh">Fasted</span>
-        <button class="cell" data-scene="fasted_med" aria-pressed="false">Fasted + medicated<small>no meal with dose</small></button>
-        <button class="cell" data-scene="fasted_unmed" aria-pressed="false">Fasted + unmedicated<small>low blood sugar</small></button>
-      </div>
-      <div class="row"><button class="btn" id="compareBtn" aria-pressed="false">Compare all four</button></div>
-      <div class="note lav" id="sceneNote"></div>
-      <div class="chartwrap">
-        <canvas class="chart" id="chart4" aria-label="Fed versus fasted effect chart"></canvas>
-        <div class="legend" id="legend4"></div>
-      </div>
-      <div class="player">
-        <button class="playbtn" data-play aria-label="Play">▶</button>
-        <input type="range" class="scrub" min="0" max="14" step="0.05" value="0" aria-label="Hours after taking it" />
-        <span class="readout" data-readout>0.0 h</span>
-      </div>
-      <p><span class="phase" data-phase>Before onset</span></p>
-    </div>
-  </aside>
+<main id="play" aria-label="Jigsaw puzzle play area">
+  <div id="board" aria-hidden="true"><div id="ghost"></div></div>
 </main>
-
-<section class="sources" id="sources">
-  <h2>Sources</h2>
-  <ol id="srcList"></ol>
-  <p class="small muted">Items labelled “general understanding, simplified, not from a cited study” or “typical, varies by person” are not drawn from the sources above. Curve shapes are illustrative.</p>
-</section>
-
-<footer>
-  <p>Educational illustration, simplified. Not medical advice. Timing, dosing, and food questions belong with your prescriber or pharmacist.</p>
-</footer>
-
-<div class="modal-bg show" id="disclaimer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <div class="modal">
-    <h2 id="dTitle">Before you start</h2>
-    <p><b>Educational illustration, simplified. Not medical advice. Timing, dosing, and food questions belong with your prescriber or pharmacist.</b></p>
-    <p class="muted">The brain, pathways and curves here are friendly, qualitative pictures. They don’t show doses, and they can’t tell you how a medication will work for you.</p>
-    <button class="btn primary" id="dOk">I understand, let’s explore</button>
-  </div>
-</div>
-
-<div class="modal-bg" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
-  <div class="modal">
-    <button class="x" id="popX" aria-label="Close">×</button>
-    <h2 id="popTitle"></h2>
-    <div id="popBody"></div>
-    <h3 style="margin-top:14px">Sources</h3>
-    <ul id="popSrc"></ul>
-  </div>
-</div>
+<div id="status" role="status" aria-live="polite">Loading the puzzle…</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="win" aria-live="assertive"><div class="msg"><h2>You did it! 🎉</h2><p>Zooming into the site…</p></div></div>
+<p class="sr">This puzzle needs dragging. Keyboard and screen reader users can use the “Skip to the site” link.</p>
 
 <script>
-  // Shows the in-stage message when the 3D view cannot start.
-  // Primary trigger: the try/catch around import() in the module below (CDN) and around the WebGL renderer.
-  // Backstop: if the module never reports ready (e.g. a browser without module support), show it after 15 s.
-  window.__showLoadFail = function(reason){
-    var msgs = {
-      runtime: ['The 3D view stopped', 'Something went wrong while animating the 3D view. Reload to start it again. The text, sources and disclaimer below still work.'],
-      contextlost: ['The 3D view was paused by your device', 'Your browser released the graphics memory (this can happen on phones). Reload to bring the 3D view back.'],
-    };
-    if (msgs[reason]){
-      document.querySelector('#loadfail h3').textContent = msgs[reason][0];
-      document.querySelector('#loadfail p').textContent = msgs[reason][1];
+(() => {
+  const SITE = 'explainer.html';          // where the zoom lands
+  const IMG_SRC = 'face.jpg';
+  const LEVELS = { easy:[3,2], medium:[4,3], hard:[6,4] };   // [cols, rows]
+
+  const play = document.getElementById('play');
+  const board = document.getElementById('board');
+  const ghost = document.getElementById('ghost');
+  const statusEl = document.getElementById('status');
+
+  let level = 'medium', pieces = [], layout = null, img = new Image(), done = false, zTop = 10;
+
+  /* ---------- jigsaw edge path ---------- */
+  // Draws one edge from A to B. dir: 0 flat, +1 tab out, -1 tab in. Outward normal for clockwise traversal = (u.y, -u.x).
+  function edge(ctx, ax, ay, bx, by, dir){
+    if (!dir){ ctx.lineTo(bx, by); return; }
+    const L = Math.hypot(bx-ax, by-ay), ux = (bx-ax)/L, uy = (by-ay)/L, nx = uy*dir, ny = -ux*dir;
+    const P = (s, h) => [ax + ux*s*L + nx*h*L, ay + uy*s*L + ny*h*L];
+    ctx.lineTo(...P(0.36, 0));
+    ctx.bezierCurveTo(...P(0.40, 0.06), ...P(0.29, 0.25), ...P(0.50, 0.25));
+    ctx.bezierCurveTo(...P(0.71, 0.25), ...P(0.60, 0.06), ...P(0.64, 0));
+    ctx.lineTo(bx, by);
+  }
+  function piecePath(ctx, p, pw, ph, pad){
+    const x0 = pad, y0 = pad, x1 = pad+pw, y1 = pad+ph;
+    ctx.beginPath(); ctx.moveTo(x0, y0);
+    edge(ctx, x0, y0, x1, y0, p.top);
+    edge(ctx, x1, y0, x1, y1, p.right);
+    edge(ctx, x1, y1, x0, y1, p.bottom);
+    edge(ctx, x0, y1, x0, y0, p.left);
+    ctx.closePath();
+  }
+
+  /* ---------- layout ---------- */
+  function computeLayout(){
+    const W = innerWidth, H = innerHeight;
+    const header = document.querySelector('header').offsetHeight;
+    const aspect = img.naturalWidth / img.naturalHeight;
+    const portrait = H > W * 1.1;
+    // leave room for a tray: below the board on phones, at the sides on wide screens
+    let bw = portrait ? W * 0.92 : Math.min(W * 0.56, (H - header - 70) * aspect);
+    let bh = bw / aspect;
+    const maxH = portrait ? (H - header) * 0.48 : H - header - 70;
+    if (bh > maxH){ bh = maxH; bw = bh * aspect; }
+    bw = Math.round(bw); bh = Math.round(bh);
+    const left = Math.round((W - bw) / 2);
+    const top = Math.round(header + 12);
+    const [cols, rows] = LEVELS[level];
+    const pw = bw / cols, ph = bh / rows, pad = Math.ceil(0.27 * Math.max(pw, ph));
+    return { W, H, header, bw, bh, left, top, cols, rows, pw, ph, pad, portrait };
+  }
+  function placeBoard(){
+    board.style.left = layout.left + 'px'; board.style.top = layout.top + 'px';
+    board.style.width = layout.bw + 'px'; board.style.height = layout.bh + 'px';
+    ghost.style.backgroundImage = `url(${IMG_SRC})`;
+  }
+
+  /* ---------- build pieces ---------- */
+  function build(keepState){
+    const old = keepState ? pieces : null;
+    pieces.forEach(p => p.el.remove());
+    pieces = [];
+    layout = computeLayout(); placeBoard();
+    const { cols, rows, pw, ph, pad, bw, bh } = layout;
+    // tab directions, shared between neighbours
+    const V = [], Hh = [];
+    for (let r=0;r<rows;r++){ V[r]=[]; for (let c=0;c<cols-1;c++) V[r][c] = Math.random()<.5 ? 1 : -1; }
+    for (let r=0;r<rows-1;r++){ Hh[r]=[]; for (let c=0;c<cols;c++) Hh[r][c] = Math.random()<.5 ? 1 : -1; }
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    for (let r=0;r<rows;r++) for (let c=0;c<cols;c++){
+      const prev = old && old.find(o => o.r===r && o.c===c);
+      const p = prev ? { ...prev.shape, r, c } : {
+        r, c,
+        top: r===0 ? 0 : -Hh[r-1][c],
+        bottom: r===rows-1 ? 0 : Hh[r][c],
+        left: c===0 ? 0 : -V[r][c-1],
+        right: c===cols-1 ? 0 : V[r][c],
+      };
+      const cw = pw + pad*2, ch = ph + pad*2;
+      const cv = document.createElement('canvas');
+      cv.className = 'piece'; cv.width = Math.ceil(cw*dpr); cv.height = Math.ceil(ch*dpr);
+      cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+      const g = cv.getContext('2d'); g.scale(dpr, dpr);
+      piecePath(g, p, pw, ph, pad);
+      g.save(); g.clip();
+      g.drawImage(img, pad - c*pw, pad - r*ph, bw, bh);
+      g.restore();
+      piecePath(g, p, pw, ph, pad);
+      g.lineWidth = 1.4; g.strokeStyle = 'rgba(251,247,239,.75)'; g.stroke();
+      cv.setAttribute('aria-hidden', 'true');
+      cv.dataset.r = r; cv.dataset.c = c;
+      play.appendChild(cv);
+      const piece = { el:cv, r, c, shape:{ top:p.top, right:p.right, bottom:p.bottom, left:p.left }, x:0, y:0, placed:false };
+      piece.home = () => ({ x: layout.left + c*pw - pad, y: layout.top + r*ph - pad });
+      if (prev){
+        piece.placed = prev.placed;
+        if (prev.placed){ const h = piece.home(); setPos(piece, h.x, h.y); cv.classList.add('placed'); cv.style.zIndex = 1; }
+        else setPos(piece, prev.fx * layout.W, prev.fy * layout.H);
+        clampIntoView(piece);
+      } else scatter(piece);
+      attachDrag(piece);
+      pieces.push(piece);
     }
-    if (reason === 'webgl'){
-      document.querySelector('#loadfail h3').textContent = 'This device couldn’t start 3D graphics (WebGL)';
-      document.querySelector('#loadfail p').textContent = 'Try another browser, or turn on hardware acceleration. The text, sources and disclaimer below still work.';
-    }
-    document.getElementById('loadfail').classList.add('show');
-  };
-  window.addEventListener('load', function(){
-    setTimeout(function(){ if (!window.__dopamineReady) window.__showLoadFail('timeout'); }, 15000);
-  });
-</script>
-<script type="module">
-// Load Three.js with dynamic import() so a CDN failure is caught here, explicitly,
-// and shown to the reader instead of leaving a blank stage.
-let THREE, OrbitControls, mergeVertices;
-try {
-  [THREE, { OrbitControls }, { mergeVertices }] = await Promise.all([
-    import('three'),
-    import('three/addons/controls/OrbitControls.js'),
-    import('three/addons/utils/BufferGeometryUtils.js'),
-  ]);
-} catch (err) {
-  window.__showLoadFail('cdn');
-  throw err;
-}
-
-/* ------------------------------------------------------------------ *
- * DATA: sources, regions, pathways, medications, scenes
- * ------------------------------------------------------------------ */
-const SRC = {
-  openlearn:  { t:'The Open University (OpenLearn): Understanding ADHD, section 2.1.4 — dopamine pathways', u:'https://www.open.edu/openlearn/health-sports-psychology/understanding-adhd/content-section-2.1.4' },
-  mergy:      { t:'Mergy (Vanderbilt): ADHD and dopamine dysfunction in fronto-limbic areas (PDF)', u:'https://cdn.vanderbilt.edu/vu-my/wp-content/uploads/sites/1578/2014/09/14124538/Mergy-Marc-20091.pdf' },
-  jama:       { t:'JAMA: imaging study of dopamine DAT and D2/D3 receptors in ADHD (abstract)', u:'https://jamanetwork.com/journals/jama/article-abstract/184547' },
-  scIrXr:     { t:'SingleCare: Adderall vs. Adderall XR', u:'https://singlecare.com/blog/adderall-vs-adderall-xr/' },
-  sc10052:    { t:'SingleCare blog (Adderall duration)', u:'https://www.singlecare.com/blog/?p=10052' },
-  carlatStim: { t:'The Carlat Report: Stimulants in the treatment of ADHD', u:'https://thecarlatreport.com/articles/1719-stimulants-in-the-treatment-of-adhd' },
-  childmind:  { t:'Child Mind Institute: Understanding ADHD medications', u:'https://childmind.org/article/understanding-adhd-medications/?form=maindonate' },
-  sc629160:   { t:'SingleCare blog (how amphetamine works)', u:'https://www.singlecare.com/blog/?p=629160' },
-  carlatFood: { t:'The Carlat Report: Ask the editor — three significant food interactions with ADHD medications', u:'https://www.thecarlatreport.com/articles/2793-ask-the-editor-three-significant-food-interactions-with-ADHD-medications' },
-  sc627083:   { t:'SingleCare blog (vitamin C, acidic foods and Adderall)', u:'https://www.singlecare.com/blog/?p=627083' },
-  bioins:     { t:'Biology Insights: What makes Adderall work better (diet, sleep and more)', u:'https://biologyinsights.com/what-makes-adderall-work-better-diet-sleep-more/' },
-};
-const SRC_ORDER = ['openlearn','mergy','jama','scIrXr','sc10052','carlatStim','childmind','sc629160','carlatFood','sc627083','bioins'];
-
-const REGIONS = {
-  sn:   { name:'Substantia nigra', pos:[0.30,-0.56,-0.22], color:0x7fa877, off:[22,26],
-          text:'A small midbrain cluster that makes dopamine and sends it to the dorsal striatum, helping with movement.' },
-  vta:  { name:'Ventral tegmental area (VTA)', pos:[0.05,-0.58,-0.10], color:0xd98c66, off:[-200,30],
-          text:'A midbrain cluster that makes dopamine and sends it to the reward area (nucleus accumbens) and the planning area (prefrontal cortex).' },
-  str:  { name:'Dorsal striatum', pos:[0.40,0.14,0.18], color:0x7fa877, off:[26,-12],
-          text:'A deep hub that receives dopamine from the substantia nigra; this route is linked to movement.' },
-  nacc: { name:'Nucleus accumbens', pos:[0.22,-0.26,0.58], color:0xd98c66, off:[26,10],
-          text:'The reward and motivation hub; it receives dopamine from the VTA.' },
-  pfc:  { name:'Prefrontal cortex', pos:[0.0,0.42,1.05], color:0x6b8db4, off:[-80,-46],
-          text:'The front of the brain, linked to attention and planning; it receives dopamine from the VTA.' },
-};
-
-const PATHS = {
-  nigro: { name:'Nigrostriatal', route:'Substantia nigra → dorsal striatum', role:'movement', color:0x86b27e, css:'#86b27e',
-           pts:[[0.30,-0.56,-0.22],[0.44,-0.36,-0.18],[0.50,-0.08,-0.02],[0.40,0.14,0.18]], key:'n' },
-  meso:  { name:'Mesolimbic', route:'VTA → nucleus accumbens', role:'reward, motivation', color:0xe39470, css:'#e39470',
-           pts:[[0.05,-0.58,-0.10],[0.10,-0.56,0.14],[0.18,-0.44,0.40],[0.22,-0.26,0.58]], key:'m' },
-  cort:  { name:'Mesocortical', route:'VTA → prefrontal cortex', role:'attention, planning', color:0x7d9fc6, css:'#7d9fc6',
-           pts:[[0.05,-0.58,-0.10],[0.02,-0.40,0.12],[0.06,-0.05,0.48],[0.04,0.24,0.86],[0.0,0.42,1.05]], key:'c' },
-};
-
-/* Curve shapes are ILLUSTRATIVE. Only `sourced` text + `band` ranges come from the cited sources. */
-const MEDS = {
-  adderall_ir: { name:'Adderall IR', family:'amph', stim:true,
-    shape:{on:0.3, peak:2.0, plat:3.0, end:5.0}, band:[4,6],
-    sourced:'Lasts about 4–6 hours.', srcs:['scIrXr','sc10052'],
-    other:'Exact onset and peak time: varies by person.',
-    foodDelay:null, vitC:true },
-  adderall_xr: { name:'Adderall XR', family:'amph', stim:true,
-    shape:{on:0.6, peak:4.0, plat:7.5, end:12.0, soft:true}, band:[11.6,12.4], bandLabel:'about 12 h',
-    sourced:'Lasts about 12 hours, with a slower, smoother onset than IR.', srcs:['scIrXr','sc10052'],
-    other:'Exact peak time: varies by person.',
-    foodDelay:2.5, foodText:'A high-fat meal delays the peak by about 2.5 hours.' },
-  mph_ir: { name:'Methylphenidate IR (Ritalin-type)', family:'mph', stim:true,
-    shape:{on:0.25, peak:1.5, plat:2.2, end:4.6}, band:[3,6], peakBand:[1,2],
-    sourced:'Peaks about 1–2 hours after the dose and lasts about 3–6 hours.', srcs:['carlatStim'],
-    other:'Food effect on timing: not covered by the cited sources; varies by person.',
-    foodDelay:null },
-  mph_er: { name:'Methylphenidate extended-release (Concerta-type)', family:'mph', stim:true,
-    shape:{on:0.5, peak:3.0, plat:8.0, end:10.6, soft:true}, band:[9,12],
-    sourced:'Some extended-release versions last about 9–12 hours.', srcs:['carlatStim'],
-    other:'Exact onset and peak time: varies by person.',
-    foodDelay:0.9, foodText:'A high-fat meal delays the peak by 1 hour or less (Concerta).' },
-  vyvanse: { name:'Vyvanse (lisdexamfetamine)', family:'amph', stim:true,
-    shape:{on:1.0, peak:3.6, plat:8.0, end:11.0, soft:true}, band:null,
-    sourced:null, srcs:['childmind'],
-    other:'Typical, varies by person. This curve is a general qualitative shape, not a sourced duration.',
-    foodDelay:0.9, foodText:'A high-fat meal delays the peak by 1 hour or less (Vyvanse).' },
-  focalin_xr: { name:'Focalin XR', family:'mph', stim:true,
-    shape:{on:0.5, peak:2.2, plat:7.5, end:10.5, soft:true}, band:null,
-    sourced:null, srcs:['childmind'],
-    other:'Typical, varies by person. This curve is a general qualitative shape, not a sourced duration.',
-    foodDelay:0.9, foodText:'A high-fat meal delays the peak by 1 hour or less (Focalin XR).' },
-  nonstim: { name:'Non-stimulant (e.g. Strattera or guanfacine)', family:'non', stim:false,
-    shape:{flat:true}, band:null,
-    sourced:null, srcs:['childmind'],
-    other:'Typical, varies by person. Non-stimulants don’t follow a stimulant-style rise and fall, so this is drawn as a gentle, steady qualitative line.',
-    foodDelay:null },
-};
-
-const SCENES = {
-  fed_med:      { label:'Fed + medicated', fed:true,  med:true },
-  fed_unmed:    { label:'Fed + unmedicated', fed:true,  med:false },
-  fasted_med:   { label:'Fasted + medicated', fed:false, med:true },
-  fasted_unmed: { label:'Fasted + unmedicated', fed:false, med:false },
-};
-const SCENE_ORDER = ['fed_med','fed_unmed','fasted_med','fasted_unmed'];
-
-/* ------------------------------------------------------------------ *
- * STATE
- * ------------------------------------------------------------------ */
-const S = {
-  tab:'flow', adhd:false, synapse:false, med:'adderall_xr', t:0, playing:false,
-  scene:'fed_med', compare:false, focusPath:null, focusRegion:null,
-};
-const TYPICAL = { n:1, m:1, c:1, pfc:1 };
-const ADHDST  = { n:1, m:0.42, c:0.34, pfc:0.38 };
-
-function smooth(a,b,x){ const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); }
-function effect(medKey, t, delay=0){
-  const m = MEDS[medKey]; const s = m.shape;
-  if (s.flat) return t < 0 ? 0 : 0.5;
-  const peak = s.peak + delay;
-  const plat = Math.max(s.plat, peak + 0.4);
-  const end  = Math.max(s.end, plat + 0.8);
-  let rise = smooth(s.on, peak, t);
-  if (s.soft) rise = Math.pow(rise, 1.25);
-  const fall = 1 - smooth(plat, end + 1.2, t);
-  return Math.max(0, Math.min(rise, fall));
-}
-function medTimes(medKey, delay=0){
-  const s = MEDS[medKey].shape; if (s.flat) return null;
-  const peak = s.peak + delay, plat = Math.max(s.plat, peak+0.4), end = Math.max(s.end, plat+0.8);
-  return { on:s.on, peak, plat, end };
-}
-function phaseText(medKey, t, delay=0){
-  const m = MEDS[medKey]; if (m.shape.flat) return 'Steady, gentle effect (qualitative)';
-  const T = medTimes(medKey, delay);
-  if (t < T.on) return 'Before onset';
-  if (t < T.peak - 0.25) return 'Onset: coming on';
-  if (t <= T.plat) return 'Around peak';
-  if (t < T.end + 0.6) return 'Wearing off';
-  return 'Mostly worn off';
-}
-function computeState(o){
-  const base = o.adhd ? ADHDST : TYPICAL;
-  const s = { ...base, e:0, blocked:false };
-  if (o.medicated && o.med){
-    const m = MEDS[o.med];
-    const delay = (o.fed && m.foodDelay) ? m.foodDelay : 0;
-    const e = effect(o.med, o.t, delay);
-    const k = m.stim ? 1 : 0.6;
-    for (const key of ['n','m','c','pfc']) s[key] = ADHDST[key] + (TYPICAL[key]-ADHDST[key]) * e * k;
-    s.e = e; s.blocked = m.family==='mph' && e > 0.12;
-    s.amph = m.family==='amph' ? e : 0;
+    if (!keepState) done = false;
+    updateStatus();
   }
-  if (o.fasted && !o.medicated){ s.pfc *= 0.5; s.c *= 0.8; s.lowSugar = true; }
-  return s;
-}
-function sceneOpts(key){
-  const sc = SCENES[key];
-  return { adhd:true, med:S.med, medicated:sc.med, fed:sc.fed, fasted:!sc.fed, t:S.t };
-}
-function targetState(){
-  if (S.tab==='flow' || S.tab==='adhd') return computeState({ adhd:S.adhd });
-  if (S.tab==='meds') return computeState({ adhd:true, med:S.med, medicated:true, fed:false, t:S.t });
-  return computeState(sceneOpts(S.scene));
-}
-
-/* ------------------------------------------------------------------ *
- * THREE SETUP
- * ------------------------------------------------------------------ */
-const stage = document.getElementById('stage');
-const canvas = document.getElementById('c');
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false, powerPreference:'high-performance' }); }
-catch (err) { window.__showLoadFail('webgl'); throw err; }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setClearColor(0xf5eee2, 1);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 100);
-const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true; controls.dampingFactor = 0.08;
-controls.minDistance = 1.6; controls.maxDistance = 16;
-controls.autoRotateSpeed = 0.6;
-controls.enablePan = true;
-
-const BRAIN_POSE = { pos:new THREE.Vector3(2.9, 0.9, 4.1), target:new THREE.Vector3(0,-0.25,0.15) };
-const SYN_POSE   = { pos:new THREE.Vector3(2.6, 1.0, 12.5), target:new THREE.Vector3(0,0.1,0) };
-let savedBrainPose = null;
-
-function softTexture(){
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d');
-  const gr = g.createRadialGradient(64,64,0,64,64,64);
-  gr.addColorStop(0,'rgba(250,246,238,1)');
-  gr.addColorStop(0.25,'rgba(250,246,238,0.85)');
-  gr.addColorStop(0.6,'rgba(250,246,238,0.25)');
-  gr.addColorStop(1,'rgba(250,246,238,0)');
-  g.fillStyle = gr; g.fillRect(0,0,128,128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-const GLOW = softTexture();
-
-function fresnelMat(color, base=0.05, rim=0.42){
-  return new THREE.ShaderMaterial({
-    uniforms:{ uColor:{value:new THREE.Color(color)}, uBase:{value:base}, uRim:{value:rim} },
-    vertexShader:`varying vec3 vN; varying vec3 vV;
-      void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
-    fragmentShader:`uniform vec3 uColor; uniform float uBase; uniform float uRim; varying vec3 vN; varying vec3 vV;
-      void main(){ float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))), 2.2); gl_FragColor = vec4(uColor, uBase + f*uRim); }`,
-    transparent:true, depthWrite:false, side:THREE.DoubleSide,
-  });
-}
-
-/* ---------- BRAIN SCENE ---------- */
-const brainScene = new THREE.Scene();
-brainScene.add(new THREE.HemisphereLight(0xfff4e6, 0xd8e2cf, 1.15));
-const dl = new THREE.DirectionalLight(0xfff0de, 1.1); dl.position.set(3,5,4); brainScene.add(dl);
-const dl2 = new THREE.DirectionalLight(0xe4dcf5, 0.5); dl2.position.set(-4,-1,-3); brainScene.add(dl2);
-
-// Head + body silhouette (rounded, translucent, fresnel rim)
-const bodyGroup = new THREE.Group(); brainScene.add(bodyGroup);
-const skin = fresnelMat(0xeeb89a, 0.025, 0.3);
-const head = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), skin);
-head.scale.set(1.62, 1.92, 1.98); head.position.set(0, -0.12, 0.12); bodyGroup.add(head);
-const jaw = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), skin);
-jaw.scale.set(1.1, 0.9, 1.25); jaw.position.set(0, -1.2, 0.55); bodyGroup.add(jaw);
-const nose = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.32, 8, 16), skin);
-nose.position.set(0, -0.62, 2.05); nose.rotation.x = 0.35; bodyGroup.add(nose);
-for (const sx of [-1,1]){
-  const ear = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), skin);
-  ear.scale.set(0.14, 0.42, 0.28); ear.position.set(1.6*sx, -0.45, 0.0); bodyGroup.add(ear);
-}
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, 1.3, 40, 1, true), skin);
-neck.position.set(0, -2.35, -0.05); bodyGroup.add(neck);
-const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(0.78, 2.7, 16, 32), skin);
-shoulders.rotation.z = Math.PI/2; shoulders.scale.set(1, 1, 0.72); shoulders.position.set(0, -3.25, -0.05); bodyGroup.add(shoulders);
-const torso = new THREE.Mesh(new THREE.CapsuleGeometry(1.45, 1.6, 16, 40), skin);
-torso.scale.set(1, 1, 0.58); torso.position.set(0, -4.5, -0.05); bodyGroup.add(torso);
-
-// Brain: two displaced icosphere hemispheres + cerebellum + brainstem
-function gyri(x,y,z){
-  const n = 0.55*Math.sin(5.1*x + 1.7*Math.sin(3.3*y)) * Math.cos(4.7*z + 1.3*Math.sin(2.9*x))
-          + 0.35*Math.sin(9.3*y + 2.1*z) * Math.cos(8.1*x - 1.1*z)
-          + 0.20*Math.sin(13.7*z + 3.0*x) * Math.sin(12.1*y + 0.7);
-  return 1.0 - 2.0*Math.abs(n);
-}
-function makeHemisphere(side){
-  let g = new THREE.IcosahedronGeometry(1, 28);
-  g.deleteAttribute('normal'); g.deleteAttribute('uv');
-  g = mergeVertices(g);
-  const p = g.attributes.position; const v = new THREE.Vector3();
-  for (let i=0;i<p.count;i++){
-    v.fromBufferAttribute(p,i);
-    // flatten medial side
-    if (v.x*side < -0.62) v.x = -0.62*side + (v.x*side + 0.62)*0.15*side;
-    // flatter bottom
-    if (v.y < -0.55) v.y = -0.55 + (v.y+0.55)*0.5;
-    const n = v.clone().normalize();
-    const d = 0.055*gyri(v.x*1.1+side*0.3, v.y*1.1, v.z*0.9);
-    v.addScaledVector(n, d);
-    p.setXYZ(i, v.x, v.y, v.z);
+  function setPos(p, x, y){
+    p.x = x; p.y = y; p.fx = x / layout.W; p.fy = y / layout.H;
+    p.el.style.transform = `translate(${x}px, ${y}px)`;
   }
-  g.computeVertexNormals();
-  return g;
-}
-const brainMat = new THREE.MeshStandardMaterial({ color:0xc7b5e6, roughness:0.55, metalness:0.0, transparent:true, opacity:0.30, depthWrite:false, side:THREE.DoubleSide });
-const brainRim = fresnelMat(0x9c86cf, 0.0, 0.35);
-const brain = new THREE.Group(); brainScene.add(brain);
-for (const side of [-1,1]){
-  const g = makeHemisphere(side);
-  const m = new THREE.Mesh(g, brainMat); m.scale.set(0.74, 0.84, 1.22); m.position.set(0.56*side, 0.2, 0.02); brain.add(m);
-  const r = new THREE.Mesh(g, brainRim); r.scale.copy(m.scale); r.position.copy(m.position); brain.add(r);
-}
-const cereb = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshStandardMaterial({ color:0xb9c9e0, roughness:0.6, transparent:true, opacity:0.32, depthWrite:false }));
-cereb.scale.set(0.85, 0.42, 0.5); cereb.position.set(0, -0.72, -0.86); brain.add(cereb);
-const stem = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.9, 8, 20), new THREE.MeshStandardMaterial({ color:0xc9d8c2, roughness:0.6, transparent:true, opacity:0.4, depthWrite:false }));
-stem.position.set(0, -1.15, -0.32); stem.rotation.x = 0.28; brain.add(stem);
-
-// Regions: soft core + glow sprite (deep structures drawn ~25% larger than life for readability)
-const K = 1.25;
-const regionObjs = {};
-for (const [k, r] of Object.entries(REGIONS)){
-  const core = new THREE.Mesh(new THREE.SphereGeometry(k==='pfc'?0.13:0.07, 24, 16),
-    new THREE.MeshStandardMaterial({ color:r.color, emissive:r.color, emissiveIntensity:0.55, transparent:true, opacity:0.9, depthWrite:false }));
-  core.position.set(...r.pos).multiplyScalar(K); core.renderOrder = 5; brain.add(core);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map:GLOW, color:r.color, transparent:true, depthWrite:false, opacity:0.75 }));
-  glow.position.copy(core.position); glow.renderOrder = 6; brain.add(glow);
-  regionObjs[k] = { core, glow, base: k==='pfc' ? 0.9 : 0.42 };
-}
-// a broad prefrontal wash so "dimmer prefrontal glow" reads clearly
-const pfcWash = new THREE.Sprite(new THREE.SpriteMaterial({ map:GLOW, color:0x8aa8cf, transparent:true, depthWrite:false, opacity:0.5 }));
-pfcWash.position.set(0, 0.45, 1.2); pfcWash.scale.set(1.9,1.4,1); pfcWash.renderOrder = 4; brain.add(pfcWash);
-
-// Pathways: tube + flowing particles
-const PCOUNT = 56;
-const pathObjs = {};
-for (const [k, p] of Object.entries(PATHS)){
-  const curve = new THREE.CatmullRomCurve3(p.pts.map(a=>new THREE.Vector3(...a).multiplyScalar(K)), false, 'centripetal');
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.022, 10, false),
-    new THREE.MeshBasicMaterial({ color:p.color, transparent:true, opacity:0.45, depthWrite:false }));
-  tube.renderOrder = 7; brain.add(tube);
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(PCOUNT*3);
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const mat = new THREE.PointsMaterial({ map:GLOW, color:p.color, size:0.11, sizeAttenuation:true, transparent:true, depthWrite:false, opacity:0.95 });
-  const pts = new THREE.Points(geo, mat); pts.renderOrder = 8; pts.frustumCulled = false; brain.add(pts);
-  const u = new Float32Array(PCOUNT), jit = [];
-  for (let i=0;i<PCOUNT;i++){ u[i] = i/PCOUNT + Math.random()*0.01; jit.push(new THREE.Vector3((Math.random()-0.5)*0.05,(Math.random()-0.5)*0.05,(Math.random()-0.5)*0.05)); }
-  pathObjs[k] = { curve, tube, pts, geo, pos, u, jit, key:p.key, mat };
-}
-const tmpV = new THREE.Vector3();
-
-/* ---------- SYNAPSE SCENE (simplified model) ---------- */
-const synScene = new THREE.Scene();
-synScene.add(new THREE.HemisphereLight(0xfff4e6, 0xd8e2cf, 1.2));
-const sdl = new THREE.DirectionalLight(0xfff0de, 1.0); sdl.position.set(3,6,5); synScene.add(sdl);
-
-const PRE = { cy:2.6, rx:2.4, ry:1.4, rz:1.6 }, POST = { cy:-2.4, rx:3.2, ry:1.2, rz:1.8 };
-const preMat = new THREE.MeshStandardMaterial({ color:0xc7b5e6, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false, side:THREE.DoubleSide });
-const pre = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), preMat); pre.scale.set(PRE.rx,PRE.ry,PRE.rz); pre.position.y = PRE.cy; synScene.add(pre);
-const axon = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.9, 3.2, 32, 1, true), preMat); axon.position.y = 5.0; synScene.add(axon);
-const postMat = new THREE.MeshStandardMaterial({ color:0xa9c6a2, roughness:0.5, transparent:true, opacity:0.55, depthWrite:false, side:THREE.DoubleSide });
-const post = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), postMat); post.scale.set(POST.rx,POST.ry,POST.rz); post.position.y = POST.cy; synScene.add(post);
-const dend = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 0.6, 3.0, 32, 1, true), postMat); dend.position.y = -4.6; synScene.add(dend);
-const preY  = x => PRE.cy  - PRE.ry  * Math.sqrt(Math.max(0, 1-(x/PRE.rx)**2));
-const postY = x => POST.cy + POST.ry * Math.sqrt(Math.max(0, 1-(x/POST.rx)**2));
-
-const vesicles = [];
-for (let i=0;i<9;i++){
-  const v = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 16), new THREE.MeshStandardMaterial({ color:0xf4bf9f, roughness:0.4, transparent:true, opacity:0.85, depthWrite:false }));
-  const x = -1.3 + (i%5)*0.65 + (Math.random()-0.5)*0.2, y = 2.3 + Math.floor(i/5)*0.6 + Math.random()*0.2, z = (Math.random()-0.5)*0.8;
-  v.position.set(x,y,z); v.userData.base = v.position.clone(); v.userData.ph = Math.random()*6; synScene.add(v); vesicles.push(v);
-}
-const receptors = [];
-const recMat = () => new THREE.MeshStandardMaterial({ color:0x7d9fc6, emissive:0x7d9fc6, emissiveIntensity:0.1, roughness:0.4 });
-for (const x of [-2.0,-1.2,-0.4,0.4,1.2,2.0]){
-  for (const z of [-0.35, 0.35]){
-    const r = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.06, 10, 20, Math.PI*1.4), recMat());
-    r.rotation.x = Math.PI/2; r.rotation.z = Math.PI*0.8;
-    const y = postY(x) + 0.05; r.position.set(x + (z>0?0.15:-0.15), y, z);
-    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.22,10), r.material); stalk.position.set(r.position.x, y-0.1, z); synScene.add(stalk);
-    synScene.add(r); receptors.push({ mesh:r, busy:0 });
+  function clampIntoView(p){
+    const w = parseFloat(p.el.style.width), h = parseFloat(p.el.style.height);
+    const x = Math.max(-w*0.25, Math.min(layout.W - w*0.75, p.x));
+    const y = Math.max(layout.header, Math.min(layout.H - h*0.75 - 40, p.y));
+    setPos(p, x, y);
   }
-}
-const dats = [];
-for (const x of [-2.0,-1.45,1.45,2.0]){
-  for (const z of [0.0]){
-    const d = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.32, 8, 16), new THREE.MeshStandardMaterial({ color:0xe39470, emissive:0xe39470, emissiveIntensity:0.15, roughness:0.4 }));
-    const y = preY(x) - 0.05; d.position.set(x, y, z); d.rotation.z = x>0 ? 0.5 : -0.5;
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), new THREE.MeshStandardMaterial({ color:0xc98b98, roughness:0.5, transparent:true, opacity:0 }));
-    cap.position.set(x, y-0.22, z); synScene.add(cap);
-    synScene.add(d); dats.push({ mesh:d, cap, pos:new THREE.Vector3(x, y-0.12, z), flash:0 });
+  function scatter(p){
+    const w = layout.pw + layout.pad*2, h = layout.ph + layout.pad*2;
+    const minY = layout.header, maxX = layout.W - w, maxY = layout.H - h - 44;
+    const b = { l:layout.left, t:layout.top, r:layout.left+layout.bw, b:layout.top+layout.bh };
+    let x, y, tries = 0;
+    do {
+      x = Math.random() * Math.max(1, maxX);
+      y = minY + Math.random() * Math.max(1, maxY - minY);
+      const cx = x + w/2, cy = y + h/2;
+      if (!(cx > b.l - 10 && cx < b.r + 10 && cy > b.t - 10 && cy < b.b + 10)) break;
+    } while (++tries < 60);
+    setPos(p, x, y);
+    p.el.style.zIndex = ++zTop;
   }
-}
-const DA_N = 90;
-const daGeo = new THREE.BufferGeometry(); const daPos = new Float32Array(DA_N*3);
-daGeo.setAttribute('position', new THREE.BufferAttribute(daPos,3));
-const daPts = new THREE.Points(daGeo, new THREE.PointsMaterial({ map:GLOW, color:0xe0855c, size:0.34, transparent:true, depthWrite:false }));
-daPts.frustumCulled = false; daPts.renderOrder = 10; synScene.add(daPts);
-const DA = [];
-for (let i=0;i<DA_N;i++) DA.push({ s:'idle', p:new THREE.Vector3(0,100,0), v:new THREE.Vector3(), life:0, timer:Math.random()*2, rec:null, dat:null });
 
-/* ------------------------------------------------------------------ *
- * LABELS (HTML overlays projected from 3D)
- * ------------------------------------------------------------------ */
-const labelsEl = document.getElementById('labels');
-const LBL = [];
-function addLabel(scene, pos, text, color, off, onClick, key){
-  const a = document.createElement('div'); a.className = 'anchor'; labelsEl.appendChild(a);
-  const b = document.createElement('button'); b.className = 'lbl'; b.type='button';
-  b.innerHTML = `<span class="dot" style="background:${color}"></span>${text}`;
-  b.addEventListener('click', e => { e.stopPropagation(); onClick(); });
-  labelsEl.appendChild(b);
-  const o = { scene, pos:new THREE.Vector3(...pos), el:b, anchor:a, off, key };
-  LBL.push(o); return o;
-}
-const hex = c => '#' + c.toString(16).padStart(6,'0');
-for (const [k,r] of Object.entries(REGIONS)){
-  addLabel('brain', r.pos.map(v=>v*K), r.name, hex(r.color), r.off, () => selectRegion(k), k);
-}
-const SYN_INFO = {
-  pre:  ['Sending neuron', 'The cell that releases dopamine. Dopamine is stored in little bubbles (vesicles) and released into the gap.'],
-  post: ['Receiving neuron', 'The cell on the other side of the gap. It “hears” dopamine through its receptors.'],
-  rec:  ['Dopamine receptors', 'Docking spots on the receiving neuron. When dopamine binds, the message is passed on (they flash here).'],
-  dat:  ['Dopamine transporter (DAT)', 'A recycling pump on the sending neuron that pulls dopamine back up out of the gap. Methylphenidate blocks DAT, so dopamine stays in the gap longer.'],
-  da:   ['Dopamine', 'The glowing peach dots: dopamine molecules drifting across the gap.'],
-  gap:  ['Synaptic gap', 'The tiny space between the two cells where dopamine travels.'],
-};
-addLabel('syn', [0,3.9,0.6], 'Sending neuron', '#8f7bc0', [12,-10], () => synInfo('pre'));
-addLabel('syn', [0,-3.6,0.8], 'Receiving neuron', '#6f9a68', [12,0], () => synInfo('post'));
-addLabel('syn', [1.2,-1.25,0.4], 'Dopamine receptors', '#6b8db4', [16,14], () => synInfo('rec'));
-addLabel('syn', [2.0,1.7,0], 'DAT (pulls dopamine back)', '#d98c66', [16,-24], () => synInfo('dat'));
-addLabel('syn', [-0.8,0.1,0.2], 'Dopamine', '#e0855c', [-120,-6], () => synInfo('da'));
-addLabel('syn', [-3.0,0.0,0], 'Synaptic gap', '#55607a', [-110,0], () => synInfo('gap'));
-
-function updateLabels(){
-  const w = stage.clientWidth, h = stage.clientHeight;
-  const sceneKey = S.compare ? 'none' : (S.synapse ? 'syn' : 'brain');
-  const camDir = new THREE.Vector3(); camera.getWorldDirection(camDir);
-  const topPad = document.querySelector('.stage-ui').offsetHeight + 18;
-  for (const L of LBL){
-    if (L.scene !== sceneKey){ L.el.style.display='none'; L.anchor.style.display='none'; continue; }
-    tmpV.copy(L.pos);
-    const toP = tmpV.clone().sub(camera.position);
-    if (toP.dot(camDir) <= 0){ L.el.style.display='none'; L.anchor.style.display='none'; continue; }
-    tmpV.project(camera);
-    const x = (tmpV.x*0.5+0.5)*w, y = (-tmpV.y*0.5+0.5)*h;
-    const narrow = w < 520 ? 0.6 : 1;
-    let lx = x + L.off[0]*narrow, ly = y + L.off[1]*narrow;
-    lx = Math.max(4, Math.min(w - L.el.offsetWidth - 4, lx));
-    ly = Math.max(topPad, Math.min(h - 40, ly));
-    L.el.style.display=''; L.anchor.style.display='';
-    L.el.style.transform = `translate(${lx}px, ${ly}px)`;
-    L.anchor.style.transform = `translate(${x}px, ${y}px)`;
-    L.el.classList.toggle('active', !!L.key && L.key === S.focusRegion);
-    L._x = lx; L._y = ly;
-  }
-  // gentle de-overlap: nudge later labels down when they collide with earlier ones
-  const vis = LBL.filter(L => L.scene === sceneKey && L.el.style.display !== 'none');
-  vis.sort((a,b) => a._y - b._y);
-  for (let i=0;i<vis.length;i++){
-    const A = vis[i], aw = A.el.offsetWidth, ah = A.el.offsetHeight;
-    for (let j=0;j<i;j++){
-      const B = vis[j], bw = B.el.offsetWidth, bh = B.el.offsetHeight;
-      if (A._x < B._x + bw + 4 && A._x + aw + 4 > B._x && A._y < B._y + bh + 4 && A._y + ah + 4 > B._y){
-        A._y = B._y + bh + 6;
-      }
-    }
-    A.el.style.transform = `translate(${A._x}px, ${A._y}px)`;
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * INFO CARD + POPOVERS
- * ------------------------------------------------------------------ */
-const infocard = document.getElementById('infocard');
-function showInfo(title, text, srcKeys){
-  document.getElementById('infoTitle').textContent = title;
-  document.getElementById('infoText').textContent = text;
-  const s = document.getElementById('infoSrc'); s.innerHTML = '';
-  if (srcKeys && srcKeys.length){
-    const b = document.createElement('button'); b.className='srcbtn'; b.textContent='ⓘ Source';
-    b.onclick = () => openPop(title, `<p>${text}</p>`, srcKeys); s.appendChild(b);
-  }
-  infocard.classList.add('show');
-}
-document.getElementById('infoX').onclick = () => { infocard.classList.remove('show'); S.focusRegion=null; };
-function selectRegion(k){
-  S.focusRegion = k; const r = REGIONS[k];
-  showInfo(r.name, r.text, ['openlearn']);
-  if (k==='sn' || k==='str') setFocusPath('nigro', false);
-  else if (k==='nacc') setFocusPath('meso', false);
-  else if (k==='pfc') setFocusPath('cort', false);
-  else setFocusPath(null, false);
-}
-function synInfo(k){
-  const [t, d] = SYN_INFO[k];
-  showInfo(t + ' · simplified model', d, k==='dat' ? ['childmind','carlatStim'] : null);
-}
-
-const pop = document.getElementById('pop');
-function openPop(title, html, srcKeys){
-  document.getElementById('popTitle').textContent = title;
-  document.getElementById('popBody').innerHTML = html;
-  const ul = document.getElementById('popSrc'); ul.innerHTML = '';
-  if (!srcKeys || !srcKeys.length){
-    ul.innerHTML = '<li>General understanding, simplified, not from a cited study.</li>';
-  } else for (const k of srcKeys){
-    const li = document.createElement('li');
-    li.innerHTML = `<a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer">${SRC[k].t}</a>`;
-    ul.appendChild(li);
-  }
-  pop.classList.add('show'); document.getElementById('popX').focus();
-}
-document.getElementById('popX').onclick = () => pop.classList.remove('show');
-pop.addEventListener('click', e => { if (e.target === pop) pop.classList.remove('show'); });
-document.addEventListener('keydown', e => { if (e.key==='Escape'){ pop.classList.remove('show'); infocard.classList.remove('show'); } });
-
-const INFO = {
-  pathways: ['Dopamine pathways', `<p>Dopamine is made in two midbrain clusters, the substantia nigra and the ventral tegmental area (VTA), and travels along three pathways:</p>
-    <ul><li><b>Nigrostriatal:</b> substantia nigra → dorsal striatum (movement)</li>
-    <li><b>Mesolimbic:</b> VTA → nucleus accumbens (reward, motivation)</li>
-    <li><b>Mesocortical:</b> VTA → prefrontal cortex (attention, planning)</li></ul>
-    <p class="small muted">3D positions are approximate and simplified for clarity.</p>`, ['openlearn']],
-  adhd: ['ADHD and dopamine', `<ul><li>ADHD is linked to dopamine dysfunction in fronto-limbic areas, including the prefrontal cortex.</li>
-    <li>One imaging study found lower DAT and D2/D3 receptor levels in the nucleus accumbens and midbrain in ADHD.</li></ul>
-    <p>The dimmer pathways in this view are a visual, qualitative way of showing “reduced signal”. They are not measurements.</p>`, ['mergy','jama']],
-};
-document.querySelectorAll('[data-info]').forEach(b => b.addEventListener('click', () => { const [t,h,s] = INFO[b.dataset.info]; openPop(t,h,s); }));
-
-/* ------------------------------------------------------------------ *
- * UI WIRING
- * ------------------------------------------------------------------ */
-const chipsEl = document.getElementById('pathChips');
-for (const [k,p] of Object.entries(PATHS)){
-  const b = document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.path = k;
-  b.innerHTML = `<span class="sw" style="background:${p.css}"></span><span><b>${p.name}</b><span class="d">${p.route} · ${p.role}</span></span>`;
-  b.onclick = () => setFocusPath(S.focusPath===k ? null : k, true);
-  chipsEl.appendChild(b);
-}
-function setFocusPath(k, fromChip){
-  S.focusPath = k;
-  chipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.path===k));
-  if (fromChip && k){ const p = PATHS[k]; showInfo(p.name + ' pathway', `${p.route}. Linked to ${p.role}.`, ['openlearn']); S.focusRegion = null; }
-  if (S.synapse && fromChip) setSynapse(false);
-}
-
-// Tabs
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
-document.querySelector('.tabs').addEventListener('keydown', e => {
-  const tabs = [...document.querySelectorAll('.tab')]; const i = tabs.indexOf(document.activeElement);
-  if (i<0) return;
-  if (e.key==='ArrowRight'){ tabs[(i+1)%4].focus(); tabs[(i+1)%4].click(); }
-  if (e.key==='ArrowLeft'){ tabs[(i+3)%4].focus(); tabs[(i+3)%4].click(); }
-});
-function setTab(k){
-  S.tab = k;
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab===k));
-  document.querySelectorAll('.tabpanel').forEach(p => p.classList.toggle('active', p.dataset.panel===k));
-  if (k!=='food' && S.compare) setCompare(false);
-  if ((k==='meds' || k==='food') && S.t === 0 && !S.playing) { setTime(0); setPlaying(true); }
-  if (k==='flow' || k==='adhd') setPlaying(false);
-  refreshText(); drawCharts();
-}
-
-// ADHD toggle
-const segT = document.getElementById('segTypical'), segA = document.getElementById('segAdhd');
-function setAdhd(v){ S.adhd = v; segT.setAttribute('aria-pressed', !v); segA.setAttribute('aria-pressed', v); refreshText(); }
-segT.onclick = () => setAdhd(false); segA.onclick = () => setAdhd(true);
-
-// Synapse toggle
-const synBtn = document.getElementById('synapseBtn');
-function setSynapse(v){
-  if (v === S.synapse) return;
-  if (v && S.compare) setCompare(false);
-  canvas.classList.add('fade');
-  setTimeout(() => {
-    S.synapse = v;
-    if (v){ savedBrainPose = { pos:camera.position.clone(), target:controls.target.clone(), saved:true }; applyPose(SYN_POSE); }
-    else applyPose(savedBrainPose || BRAIN_POSE);
-    synBtn.setAttribute('aria-pressed', v); synBtn.textContent = v ? 'Brain view' : 'Synapse view';
-    document.getElementById('synapseBtn2').textContent = v ? 'Back to brain view' : 'Open synapse view';
-    document.getElementById('simBadge').hidden = !v;
-    infocard.classList.remove('show');
-    canvas.classList.remove('fade');
-    refreshText();
-  }, 220);
-}
-synBtn.onclick = () => setSynapse(!S.synapse);
-document.getElementById('synapseBtn2').onclick = () => setSynapse(!S.synapse);
-function applyPose(p){
-  camera.position.copy(p.pos); controls.target.copy(p.target);
-  const a = stage.clientWidth / Math.max(1, stage.clientHeight);
-  if (a < 0.9 && !p.saved) camera.position.sub(p.target).multiplyScalar(1 + (0.9 - a)*0.9).add(p.target);
-  controls.update(); fitForAspect();
-}
-document.getElementById('resetBtn').onclick = () => applyPose(S.synapse ? SYN_POSE : BRAIN_POSE);
-
-// Medication selects (two, synced)
-const medSels = document.querySelectorAll('.medsel');
-medSels.forEach(sel => {
-  for (const [k,m] of Object.entries(MEDS)){ const o = document.createElement('option'); o.value=k; o.textContent=m.name; sel.appendChild(o); }
-  sel.value = S.med;
-  sel.addEventListener('change', () => { S.med = sel.value; medSels.forEach(s2 => s2.value = S.med); setTime(0); setPlaying(true); refreshText(); });
-});
-
-// Time scrubbers / play
-const scrubs = document.querySelectorAll('.scrub'), plays = document.querySelectorAll('[data-play]');
-const TMAX = 14;
-function setTime(t){ S.t = Math.max(0, Math.min(TMAX, t)); scrubs.forEach(s => s.value = S.t); refreshTime(); }
-function setPlaying(v){ S.playing = v; plays.forEach(b => { b.textContent = v ? '❚❚' : '▶'; b.setAttribute('aria-label', v ? 'Pause' : 'Play'); }); }
-scrubs.forEach(s => s.addEventListener('input', () => { setPlaying(false); setTime(parseFloat(s.value)); }));
-plays.forEach(b => b.addEventListener('click', () => { if (!S.playing && S.t >= TMAX - 0.01) setTime(0); setPlaying(!S.playing); }));
-
-// Scenes
-const cells = document.querySelectorAll('.cell');
-cells.forEach(c => c.addEventListener('click', () => { S.scene = c.dataset.scene; cells.forEach(x => x.setAttribute('aria-pressed', x===c)); if (S.compare) setCompare(false); refreshText(); }));
-const cmpBtn = document.getElementById('compareBtn');
-function setCompare(v){
-  S.compare = v; cmpBtn.setAttribute('aria-pressed', v); cmpBtn.textContent = v ? 'Back to single scene' : 'Compare all four';
-  if (v && S.synapse){ S.synapse = false; applyPose(savedBrainPose || BRAIN_POSE); synBtn.setAttribute('aria-pressed', false); synBtn.textContent='Synapse view'; document.getElementById('simBadge').hidden = true; }
-  document.getElementById('captions').classList.toggle('show', v);
-  infocard.classList.remove('show');
-  refreshText();
-}
-cmpBtn.onclick = () => setCompare(!S.compare);
-
-// Disclaimer modal
-const disc = document.getElementById('disclaimer');
-document.getElementById('dOk').onclick = () => { disc.classList.remove('show'); };
-document.getElementById('dOk').focus();
-
-// Source list
-const srcList = document.getElementById('srcList');
-for (const k of SRC_ORDER){ const li = document.createElement('li'); li.innerHTML = `${SRC[k].t}. <a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer">${SRC[k].u}</a>`; srcList.appendChild(li); }
-
-/* ---------- TEXT REFRESH ---------- */
-function srcButtons(keys, label='ⓘ Sources'){
-  return `<div style="margin-top:6px"><button class="srcbtn" data-srcs="${keys.join(',')}" data-title="${label.replace('ⓘ ','')}">${label}</button></div>`;
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-srcs]'); if (!b) return;
-  const keys = b.dataset.srcs ? b.dataset.srcs.split(',').filter(Boolean) : [];
-  const box = b.closest('.note');
-  const html = box ? box.cloneNode(true) : null;
-  if (html) html.querySelectorAll('[data-srcs]').forEach(x => x.parentElement.remove());
-  openPop(b.dataset.title || 'Sources', html ? html.innerHTML : '', keys);
-});
-
-function mechHTML(m){
-  if (m.family==='amph') return `<b>How it works (simplified)</b>Stimulants raise dopamine and norepinephrine. Amphetamine is <i>thought to regulate dopamine and norepinephrine; the exact mechanism is not fully understood.</i>${m.name.startsWith('Vyvanse') ? ' Vyvanse (lisdexamfetamine) is an amphetamine-type medication.' : ''}${srcButtons(['childmind','sc629160'],'ⓘ Mechanism sources')}`;
-  if (m.family==='mph') return `<b>How it works (simplified)</b>Stimulants raise dopamine and norepinephrine. Methylphenidate <b>blocks the dopamine transporter (DAT)</b>, so dopamine stays in the gap longer. Open the synapse view to see DAT blocked.${m.name.startsWith('Focalin') ? ' Focalin XR is a methylphenidate-type medication.' : ''}${srcButtons(['childmind','carlatStim'],'ⓘ Mechanism sources')}`;
-  return `<b>How it works (simplified)</b>Non-stimulants work differently from stimulants. In this view they nudge the pathways gently toward typical without a sharp daily peak. Typical, varies by person.${srcButtons(['childmind'],'ⓘ Source')}`;
-}
-function timingHTML(m){
-  let h = `<b>Timing</b>`;
-  if (m.sourced) h += `<span>${m.sourced}</span> `;
-  h += `<span class="muted">${m.other}</span>`;
-  return h + srcButtons(m.srcs, 'ⓘ Timing sources');
-}
-function sceneHTML(key){
-  const m = MEDS[S.med]; const sc = SCENES[key];
-  if (sc.med && sc.fed){
-    let h = `<b>Fed + medicated (${m.name})</b>`;
-    if (m.foodDelay) h += `${m.foodText} The curve’s peak shifts later and the brain brightens later.`;
-    else h += `For ${m.name}, the cited sources don’t give a meal-timing shift, so the curve is unchanged here (varies by person).`;
-    h += ` For comparison: a high-fat meal delays the peak of Adderall XR by about 2.5 hours, and by 1 hour or less for Vyvanse, Concerta and Focalin XR.`;
-    h += `<div class="note peach" style="margin:10px 0 4px"><b>Tip: vitamin C &amp; juice</b>Acidic foods and vitamin C can lower absorption of immediate-release amphetamine (like Adderall IR). Space vitamin C and juice about an hour from your dose, and check timing with your pharmacist.</div>`;
-    h += `<p class="small" style="margin:.4em 0 0">Appetite suppression is common on Adderall, which makes skipped meals and low thirst common.</p>`;
-    return h + srcButtons(['carlatFood','sc627083','bioins']);
-  }
-  if (sc.med && !sc.fed){
-    let h = `<b>Fasted + medicated (${m.name})</b>No meal is shown with the dose, so the curve uses its usual (illustrative) timing with no food delay.`;
-    h += `<p class="small" style="margin:.4em 0 0">Appetite suppression is common on Adderall, which makes skipped meals and low thirst common. Questions about eating around doses belong with your prescriber or pharmacist.</p>`;
-    return h + srcButtons(['bioins','carlatFood']);
-  }
-  if (!sc.med && sc.fed){
-    return `<b>Fed + unmedicated</b>The ADHD baseline: weaker reward and attention pathways and a dimmer prefrontal glow (qualitative).` + srcButtons(['mergy','jama']);
-  }
-  return `<b>Fasted + unmedicated</b>The ADHD baseline, plus low blood sugar dimming the prefrontal glow further.<p class="small" style="margin:.4em 0 0"><b>General understanding, simplified, not from a cited study.</b></p>` + srcButtons([], 'ⓘ About this scene');
-}
-function refreshText(){
-  const m = MEDS[S.med];
-  document.getElementById('mechNote').innerHTML = mechHTML(m);
-  document.getElementById('timingNote').innerHTML = timingHTML(m);
-  document.getElementById('sceneNote').innerHTML = sceneHTML(S.scene);
-  document.getElementById('adhdText').innerHTML = S.adhd
-    ? 'Now showing the <b>ADHD brain</b>: the reward (VTA → nucleus accumbens) and attention (VTA → prefrontal cortex) pathways carry a weaker signal, with fewer particles and a dimmer prefrontal glow. The movement pathway is left as is.'
-    : 'Switch to <b>ADHD brain</b> to see the reward (VTA → nucleus accumbens) and attention (VTA → prefrontal cortex) pathways carry a weaker signal, with fewer particles and a dimmer prefrontal glow.';
-  // captions for compare view
-  SCENE_ORDER.forEach((k,i) => {
-    document.querySelector(`[data-cap="${i}"]`).textContent = SCENES[k].label;
-    const sc = SCENES[k];
-    document.querySelector(`[data-capnote="${i}"]`).textContent =
-      sc.med ? (sc.fed ? (m.foodDelay ? 'peak delayed by meal' : 'no sourced meal shift') : 'usual timing') : (sc.fed ? 'ADHD baseline' : 'general understanding, simplified');
-  });
-  refreshTime();
-}
-function refreshTime(){
-  const txt = S.t.toFixed(1) + ' h';
-  document.querySelectorAll('[data-readout]').forEach(r => r.textContent = txt);
-  let ph3 = phaseText(S.med, S.t, 0);
-  const sc = SCENES[S.scene];
-  let ph4 = sc.med ? phaseText(S.med, S.t, (sc.fed && MEDS[S.med].foodDelay) ? MEDS[S.med].foodDelay : 0) : 'Unmedicated';
-  if (S.compare) ph4 = 'Comparing all four scenes';
-  const phs = document.querySelectorAll('[data-phase]'); phs[0].textContent = ph3; phs[1].textContent = ph4;
-  updateBadge();
-}
-function updateBadge(){
-  const b = document.getElementById('modeBadge');
-  if (S.synapse && S.tab!=='meds' && S.tab!=='food') { b.textContent = (S.adhd ? 'ADHD brain' : 'Typical brain') + ' · synapse'; return; }
-  if (S.tab==='flow' || S.tab==='adhd') b.textContent = S.adhd ? 'ADHD brain' : 'Typical brain';
-  else if (S.tab==='meds') b.textContent = `ADHD + ${MEDS[S.med].name.split(' (')[0]} · ${S.t.toFixed(1)} h`;
-  else b.textContent = S.compare ? `Compare all · ${S.t.toFixed(1)} h` : `${SCENES[S.scene].label} · ${S.t.toFixed(1)} h`;
-}
-
-/* ---------- CHARTS ---------- */
-function drawChart(cv, series, band, peakBand){
-  const dpr = Math.min(window.devicePixelRatio||1, 2);
-  const W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
-  const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
-  const L=34, R=10, T=14, B=30, pw=W-L-R, ph=H-T-B;
-  const X = t => L + t/TMAX*pw, Y = e => T + (1-e)*ph;
-  g.fillStyle='#fbf7ef'; g.fillRect(L,T,pw,ph);
-  // grid
-  g.strokeStyle='#e8dfcf'; g.lineWidth=1; g.font='600 11px ui-rounded, system-ui, sans-serif'; g.fillStyle='#55607a';
-  for (let h=0; h<=TMAX; h+=2){ g.beginPath(); g.moveTo(X(h),T); g.lineTo(X(h),T+ph); g.stroke(); g.textAlign='center'; g.fillText(h+'h', X(h), H-12); }
-  g.save(); g.translate(12, T+ph/2); g.rotate(-Math.PI/2); g.textAlign='center'; g.fillText('effect (qualitative)', 0, 0); g.restore();
-  g.textAlign='left'; g.fillText('hours after taking it', L+4, H-1);
-  // sourced bands
-  if (band){ g.fillStyle='rgba(169,198,162,.30)'; g.fillRect(X(band[0]),T,X(band[1])-X(band[0]),ph); g.fillStyle='#4f7a49'; g.textAlign='center'; g.fillText('sourced wear-off range', (X(band[0])+X(band[1]))/2, T+12); }
-  if (peakBand){ g.fillStyle='rgba(162,185,211,.32)'; g.fillRect(X(peakBand[0]),T,X(peakBand[1])-X(peakBand[0]),ph); g.fillStyle='#4f6f95'; g.textAlign='center'; g.fillText('sourced peak', (X(peakBand[0])+X(peakBand[1]))/2, T+26); }
-  // curves
-  for (const s of series){
-    g.beginPath();
-    for (let i=0;i<=280;i++){ const t = i/280*TMAX; const e = s.fn(t); i ? g.lineTo(X(t),Y(e*0.92)) : g.moveTo(X(t),Y(e*0.92)); }
-    g.strokeStyle = s.color; g.lineWidth = 3.2; g.setLineDash(s.dash||[]); g.lineJoin='round'; g.stroke(); g.setLineDash([]);
-    if (s.fill){ g.lineTo(X(TMAX),Y(0)); g.lineTo(X(0),Y(0)); g.closePath(); g.fillStyle = s.fill; g.fill(); }
-    if (s.marks){
-      for (const [t,txt] of s.marks){ const e = s.fn(t); g.fillStyle=s.color; g.beginPath(); g.arc(X(t),Y(e*0.92),4.5,0,7); g.fill(); g.fillStyle='#2f3a50'; g.textAlign='center'; g.fillText(txt, Math.min(W-30, Math.max(L+24, X(t))), Y(e*0.92)-9); }
-    }
-  }
-  // playhead
-  g.strokeStyle='#8f7bc0'; g.lineWidth=2; g.beginPath(); g.moveTo(X(S.t),T); g.lineTo(X(S.t),T+ph); g.stroke();
-  g.fillStyle='#8f7bc0'; g.beginPath(); g.arc(X(S.t),T,5,0,7); g.fill();
-}
-function marksFor(medKey, delay){
-  const T = medTimes(medKey, delay); if (!T) return null;
-  return [[T.on+0.15,'onset'],[ (T.peak+T.plat)/2,'peak'],[Math.min(TMAX-0.3,T.end),'wear-off']];
-}
-function drawCharts(){
-  const m = MEDS[S.med];
-  if (S.tab==='meds'){
-    drawChart(document.getElementById('chart3'), [{ fn:t=>effect(S.med,t,0), color:'#8f7bc0', fill:'rgba(200,184,232,.25)', marks:marksFor(S.med,0) }], m.band, m.peakBand);
-    document.getElementById('legend3').innerHTML = `<span><i style="background:#8f7bc0"></i>${m.name}: illustrative curve${m.sourced?'':' (typical, varies by person)'}</span>` +
-      (m.band ? `<span><i style="background:rgba(169,198,162,.8)"></i>sourced duration range</span>` : '') +
-      (m.peakBand ? `<span><i style="background:rgba(162,185,211,.9)"></i>sourced peak window</span>` : '');
-  }
-  if (S.tab==='food'){
-    const d = m.foodDelay || 0;
-    const series = [
-      { fn:t=>effect(S.med,t,0), color:'#7d9fc6', dash:[7,6], marks:null },
-      { fn:t=>effect(S.med,t,d), color:'#d98c66', marks: d ? [[medTimes(S.med,d)?.peak ?? 0, 'delayed peak']] : null },
-      { fn:()=>0.02, color:'#9aa3b5', dash:[2,5] },
-    ];
-    drawChart(document.getElementById('chart4'), series, null, null);
-    document.getElementById('legend4').innerHTML =
-      `<span><i style="background:#7d9fc6"></i>Fasted + medicated</span><span><i style="background:#d98c66"></i>Fed (high-fat meal) + medicated${d?'':' (no sourced shift)'}</span><span><i style="background:#9aa3b5"></i>Unmedicated: no medication curve</span>`;
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * RENDER LOOP
- * ------------------------------------------------------------------ */
-function makeDisp(){ return { n:1, m:1, c:1, pfc:1, e:0, blocked:0, amph:0 }; }
-const disp = makeDisp();
-const cmpDisp = SCENE_ORDER.map(() => makeDisp());
-function lerpDisp(d, tgt, k){
-  for (const key of ['n','m','c','pfc','e']) d[key] += ((tgt[key] ?? 0) - d[key]) * k;
-  d.blocked += ((tgt.blocked?1:0) - d.blocked) * k;
-  d.amph += ((tgt.amph||0) - d.amph) * k;
-}
-
-function applyBrainState(d, time){
-  for (const [k, P] of Object.entries(pathObjs)){
-    const str = d[P.key];
-    const focus = S.focusPath ? (S.focusPath===k ? 1.25 : 0.45) : 1;
-    P.pts.geometry.setDrawRange(0, Math.max(2, Math.round(PCOUNT * Math.min(1, str))));
-    P.mat.opacity = Math.min(1, (0.35 + 0.65*str) * focus);
-    P.mat.size = 0.07 + 0.06*str;
-    P.tube.material.opacity = Math.min(0.85, (0.12 + 0.38*str) * focus);
-  }
-  const pulse = 0.5 + 0.5*Math.sin(time*2.2);
-  const regionStr = { sn:d.n, str:d.n, vta:(d.m+d.c)/2, nacc:d.m, pfc:d.pfc };
-  for (const [k, R] of Object.entries(regionObjs)){
-    const s = regionStr[k]; const sel = S.focusRegion===k ? 1.5 : 1;
-    const sc = R.base * (0.55 + 0.75*s) * (0.92 + 0.12*pulse) * sel;
-    R.glow.scale.set(sc, sc, 1);
-    R.glow.material.opacity = 0.25 + 0.6*s;
-    R.core.material.emissiveIntensity = 0.15 + 0.7*s;
-    R.core.material.opacity = 0.45 + 0.5*s;
-  }
-  pfcWash.material.opacity = 0.08 + 0.55*d.pfc*(0.9+0.1*pulse);
-  const ws = 1.5 + 0.6*d.pfc; pfcWash.scale.set(ws*1.2, ws*0.85, 1);
-}
-
-function stepParticles(dt, d){
-  for (const P of Object.values(pathObjs)){
-    const str = d[P.key];
-    const speed = 0.16 * (0.55 + 0.6*str);
-    for (let i=0;i<PCOUNT;i++){
-      P.u[i] = (P.u[i] + dt*speed) % 1;
-      P.curve.getPointAt(P.u[i], tmpV);
-      const fade = Math.sin(Math.PI*P.u[i]);
-      tmpV.addScaledVector(P.jit[i], 0.6 + fade);
-      P.pos[i*3] = tmpV.x; P.pos[i*3+1] = tmpV.y; P.pos[i*3+2] = tmpV.z;
-    }
-    P.geo.attributes.position.needsUpdate = true;
-  }
-}
-
-function stepSynapse(dt, d, time){
-  const release = 4 + 26 * d.m + 10*d.amph;            // releases per second (qualitative)
-  const freeTime = 1.3 + 3.5 * d.blocked;               // blocked DAT -> lingers longer
-  for (const v of vesicles){ v.position.y = v.userData.base.y + Math.sin(time*1.3+v.userData.ph)*0.06; }
-  for (const r of receptors){ r.busy = Math.max(0, r.busy - dt); r.mesh.material.emissiveIntensity = 0.1 + Math.min(1, r.busy*1.6); }
-  for (const D of dats){ D.flash = Math.max(0, D.flash - dt*2); D.mesh.material.emissiveIntensity = 0.15 + D.flash; D.cap.material.opacity = 0.9*d.blocked; D.cap.scale.setScalar(0.6 + 0.5*d.blocked); }
-  let budget = release * dt;
-  for (let i=0;i<DA_N;i++){
-    const m = DA[i];
-    if (m.s==='idle'){
-      m.timer -= dt;
-      if (m.timer <= 0 && budget > Math.random()){
-        budget -= 1;
-        const x = (Math.random()-0.5)*1.8;
-        m.p.set(x, preY(x)-0.08, (Math.random()-0.5)*0.9);
-        m.v.set((Math.random()-0.5)*0.6, -1.0 - Math.random()*0.6, (Math.random()-0.5)*0.4);
-        m.s = 'free'; m.life = 0;
-      }
-    } else if (m.s==='free'){
-      m.life += dt;
-      m.v.x += (Math.random()-0.5)*3.2*dt; m.v.z += (Math.random()-0.5)*2.0*dt; m.v.y += (Math.random()-0.5)*3.2*dt - 0.25*dt;
-      m.v.multiplyScalar(1 - 0.9*dt);
-      m.p.addScaledVector(m.v, dt);
-      const lo = postY(m.p.x)+0.12, hi = preY(m.p.x)-0.08;
-      if (m.p.y < lo){ m.p.y = lo; m.v.y = Math.abs(m.v.y)*0.6; }
-      if (m.p.y > hi){ m.p.y = hi; m.v.y = -Math.abs(m.v.y)*0.6; }
-      if (Math.abs(m.p.x) > 2.8){ m.v.x *= -1; m.p.x = Math.sign(m.p.x)*2.8; }
-      if (Math.abs(m.p.z) > 0.9){ m.v.z *= -1; m.p.z = Math.sign(m.p.z)*0.9; }
-      for (const r of receptors){
-        if (r.busy <= 0 && m.p.distanceToSquared(r.mesh.position) < 0.09){ r.busy = 0.7; m.s='bound'; m.timer = 0.5; m.rec = r; break; }
-      }
-      if (m.s==='free' && m.life > freeTime){
-        if (d.blocked > 0.5 && Math.random() < 0.6*dt*3){ m.life = freeTime*0.6; }
-        else { let best=null, bd=1e9; for (const D of dats){ const dd = D.pos.distanceToSquared(m.p); if (dd<bd){bd=dd;best=D;} } m.dat = best; m.s = 'reuptake'; }
-      }
-    } else if (m.s==='bound'){
-      m.timer -= dt; m.p.copy(m.rec.mesh.position); m.p.y += 0.08;
-      if (m.timer <= 0){ m.s='free'; m.v.set((Math.random()-0.5)*0.8, 0.8+Math.random()*0.5, (Math.random()-0.5)*0.4); }
-    } else if (m.s==='reuptake'){
-      tmpV.copy(m.dat.pos).sub(m.p); const dist = tmpV.length();
-      const sp = 2.2 * (1 - 0.75*d.blocked);
-      if (dist < 0.12){ m.s='idle'; m.timer = 0.3 + Math.random()*1.2; m.p.set(0,100,0); m.dat.flash = 0.8; }
-      else m.p.addScaledVector(tmpV.normalize(), Math.min(dist, sp*dt));
-    }
-    daPos[i*3] = m.p.x; daPos[i*3+1] = m.p.y; daPos[i*3+2] = m.p.z;
-  }
-  daGeo.attributes.position.needsUpdate = true;
-}
-
-function fitForAspect(){
-  const w = stage.clientWidth, h = stage.clientHeight; if (!w||!h) return;
-  renderer.setSize(w, h, false);
-  camera.aspect = S.compare ? w/h : w/h;
-  camera.updateProjectionMatrix();
-}
-window.addEventListener('resize', () => { fitForAspect(); drawCharts(); });
-new ResizeObserver(() => { fitForAspect(); drawCharts(); }).observe(stage);
-
-// idle -> gentle auto-rotate
-let lastInteract = performance.now();
-const hint = document.getElementById('hint');
-controls.addEventListener('start', () => { lastInteract = performance.now(); controls.autoRotate = false; hint.style.opacity = 0; });
-controls.addEventListener('end', () => { lastInteract = performance.now(); });
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-applyPose(BRAIN_POSE);
-refreshText(); drawCharts();
-
-const clock = new THREE.Clock();
-let chartTimer = 0;
-let stopped = false, simulateFault = false;
-function frame(){
-  if (stopped) return;
-  try { frameBody(); requestAnimationFrame(frame); }
-  catch (err) { stopped = true; console.error('3D view stopped:', err); window.__showLoadFail('runtime'); }
-}
-canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stopped = true; window.__showLoadFail('contextlost'); });
-function frameBody(){
-  if (simulateFault) throw new Error('simulated fault');
-  const dt = Math.min(0.05, clock.getDelta()); const time = clock.elapsedTime;
-  if (S.playing){
-    setTime(S.t + dt*0.7);
-    if (S.t >= TMAX){ setPlaying(false); }
-  }
-  controls.autoRotate = !reduceMotion && !S.synapse && (performance.now() - lastInteract > 3500);
-  if (S.synapse) controls.autoRotate = !reduceMotion && (performance.now() - lastInteract > 6000);
-  controls.update();
-
-  const tgt = targetState();
-  const k = 1 - Math.pow(0.02, dt);       // smooth, frame-rate independent easing
-  lerpDisp(disp, tgt, k);
-
-  const w = stage.clientWidth, h = stage.clientHeight;
-  if (S.compare){
-    SCENE_ORDER.forEach((key,i) => lerpDisp(cmpDisp[i], computeState(sceneOpts(key)), k));
-    stepParticles(dt, { n:1, m:1, c:1 });
-    renderer.setScissorTest(true);
-    camera.aspect = w/h; camera.updateProjectionMatrix();
-    const hw = Math.floor(w/2), hh = Math.floor(h/2);
-    SCENE_ORDER.forEach((key,i) => {
-      const col = i%2, row = Math.floor(i/2);
-      const x = col*hw, y = (1-row)*hh;
-      applyBrainState(cmpDisp[i], time);
-      renderer.setViewport(x, y, hw, hh); renderer.setScissor(x, y, hw, hh);
-      renderer.render(brainScene, camera);
+  /* ---------- dragging (mouse + touch via pointer events) ---------- */
+  function attachDrag(p){
+    let ox = 0, oy = 0, id = null;
+    p.el.addEventListener('pointerdown', e => {
+      if (p.placed || done) return;
+      // ignore clicks on the transparent padding of the canvas
+      const rect = p.el.getBoundingClientRect();
+      const g = p.el.getContext('2d'); const dpr = p.el.width / rect.width;
+      const a = g.getImageData(Math.floor((e.clientX-rect.left)*dpr), Math.floor((e.clientY-rect.top)*dpr), 1, 1).data[3];
+      if (a < 20){ passThrough(e, p); return; }
+      e.preventDefault();
+      id = e.pointerId; try { p.el.setPointerCapture(id); } catch (_) {}
+      ox = e.clientX - p.x; oy = e.clientY - p.y;
+      p.el.classList.add('drag'); p.el.style.zIndex = ++zTop;
     });
-    renderer.setScissorTest(false);
-    renderer.setViewport(0,0,w,h);
-  } else if (S.synapse){
-    stepSynapse(dt, disp, time);
-    renderer.render(synScene, camera);
-  } else {
-    stepParticles(dt, disp);
-    applyBrainState(disp, time);
-    renderer.render(brainScene, camera);
+    p.el.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      setPos(p, e.clientX - ox, e.clientY - oy);
+    });
+    const end = e => {
+      if (e.pointerId !== id) return;
+      id = null; p.el.classList.remove('drag');
+      const h = p.home(), d = Math.hypot(p.x - h.x, p.y - h.y);
+      if (d < Math.min(layout.pw, layout.ph) * 0.32){
+        setPos(p, h.x, h.y); p.placed = true; p.el.classList.add('placed','snap'); p.el.style.zIndex = 1;
+        updateStatus();
+        if (pieces.every(q => q.placed)) win();
+      } else clampIntoView(p);
+    };
+    p.el.addEventListener('pointerup', end);
+    p.el.addEventListener('pointercancel', end);
   }
-  updateLabels();
-  chartTimer += dt;
-  if (chartTimer > 0.05 && (S.tab==='meds' || S.tab==='food')){ chartTimer = 0; drawCharts(); }
-}
-frame();
-window.__dopamineReady = true;
-// Test hook: lets an automated check simulate a fault inside the animation loop.
-window.__simulateFrameFault = () => { simulateFault = true; };
+  // A press on a piece's transparent corner should grab the piece underneath instead.
+  function passThrough(e, self){
+    self.el.style.pointerEvents = 'none';
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    self.el.style.pointerEvents = '';
+    if (under && under.classList.contains('piece') && under !== self.el){
+      e.preventDefault();
+      under.dispatchEvent(new PointerEvent('pointerdown', e));
+    }
+  }
+
+  function updateStatus(){
+    const n = pieces.filter(p => p.placed).length;
+    statusEl.textContent = done ? 'Complete!' : `${n} / ${pieces.length} pieces in place`;
+  }
+
+  /* ---------- win: confetti, then zoom into the site ---------- */
+  function win(){
+    done = true; updateStatus();
+    board.classList.add('done');
+    pieces.forEach(p => p.el.style.opacity = '0');
+    document.getElementById('win').classList.add('show');
+    confetti();
+    setTimeout(zoomIntoSite, 1700);
+  }
+  function zoomIntoSite(){
+    document.getElementById('win').classList.remove('show');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce){ location.href = SITE; return; }
+    // 1) dive into the finished photo (towards the face)
+    const fx = layout.left + layout.bw*0.33, fy = layout.top + layout.bh*0.42;
+    board.style.transformOrigin = `${fx - layout.left}px ${fy - layout.top}px`;
+    board.style.transform = 'scale(6)';
+    board.style.opacity = '0';
+    // 2) the website grows out of that point
+    const portal = document.createElement('iframe');
+    portal.id = 'portal'; portal.title = 'Dopamine & ADHD explainer'; portal.src = SITE;
+    Object.assign(portal.style, { left: (fx-40)+'px', top: (fy-30)+'px', width:'80px', height:'60px' });
+    document.body.appendChild(portal);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      portal.classList.add('open');
+      Object.assign(portal.style, { left:'0px', top:'0px', width: innerWidth+'px', height: innerHeight+'px' });
+    }));
+    // 3) land on the real page so the address bar, back button and scrolling all work
+    setTimeout(() => { location.href = SITE; }, 1500);
+  }
+  function confetti(){
+    const cv = document.getElementById('confetti'), g = cv.getContext('2d');
+    cv.width = innerWidth; cv.height = innerHeight;
+    const colors = ['#c8b8e8','#a9c6a2','#f4bf9f','#a2b9d3','#e9c7d0'];
+    const bits = Array.from({length: 140}, () => ({
+      x: innerWidth/2, y: innerHeight*0.45, vx:(Math.random()-.5)*14, vy: -Math.random()*14-4,
+      s: 5+Math.random()*7, r: Math.random()*6, vr:(Math.random()-.5)*.3, c: colors[Math.floor(Math.random()*colors.length)] }));
+    let t = 0;
+    (function tick(){
+      g.clearRect(0,0,cv.width,cv.height);
+      for (const b of bits){ b.vy += .35; b.x += b.vx; b.y += b.vy; b.r += b.vr; g.save(); g.translate(b.x,b.y); g.rotate(b.r); g.fillStyle=b.c; g.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); g.restore(); }
+      if (++t < 110) requestAnimationFrame(tick); else g.clearRect(0,0,cv.width,cv.height);
+    })();
+  }
+
+  /* ---------- controls ---------- */
+  document.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => {
+    level = b.dataset.level;
+    document.querySelectorAll('[data-level]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    build(false);
+  }));
+  document.getElementById('shuffle').addEventListener('click', () => { if (!done) pieces.filter(p => !p.placed).forEach(scatter); });
+  const peek = document.getElementById('peek');
+  peek.addEventListener('click', () => { const on = peek.getAttribute('aria-pressed') !== 'true'; peek.setAttribute('aria-pressed', on); board.classList.toggle('peek', on); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!done) build(true); }, 150); });
+
+  img.onload = () => { build(false); window.__puzzleReady = true; };
+  img.onerror = () => {
+    statusEl.textContent = 'The puzzle photo didn’t load. Use “Skip to the site”.';
+    window.__puzzleReady = true;
+  };
+  img.src = IMG_SRC;
+  // test hook: solve instantly (used by automated checks only)
+  window.__solvePuzzle = () => { pieces.forEach(p => { const h = p.home(); setPos(p, h.x, h.y); p.placed = true; p.el.classList.add('placed'); }); win(); };
+})();
 </script>
 </body>
 </html>

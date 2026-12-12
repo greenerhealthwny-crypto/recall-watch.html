@@ -1,10 +1,13 @@
 # Dopamine & ADHD: interactive 3D explainer
 
-`index.html` is a single, self-contained page. There is no build step.
+This folder has two pages. There is no build step.
+
+- `index.html`: a jigsaw puzzle of a face photo (`face.jpg`). When it's finished, the page zooms into the explainer. A "Skip to the site" link goes straight there.
+- `explainer.html`: the Dopamine & ADHD 3D explainer itself.
 
 ## How to open it
-1. Download or copy `index.html`.
-2. Double-click it to open it in a current browser (Chrome, Edge, Firefox or Safari), on a desktop or a phone.
+1. Open `index.html` through a web server or GitHub Pages (the puzzle needs to read its photo, which browsers block on `file://`).
+2. Or open `explainer.html` directly: double-click it to open it in a current browser (Chrome, Edge, Firefox or Safari), on a desktop or a phone.
    - You need an internet connection: Three.js loads from `cdn.jsdelivr.net`.
    - If your browser blocks modules on `file://`, run a local server from this folder and open http://localhost:8000:
 
