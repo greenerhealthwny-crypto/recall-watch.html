@@ -194,7 +194,8 @@
   });
   $('import').addEventListener('change', async (ev) => {
     const file = ev.target.files[0]; if (!file) return;
-    const text = await file.text(); ev.target.value = '';
+    let text;
+    try { text = await file.text(); } catch (_) { say('copy-msg', 'That file could not be read. Nothing was added.', true); return; } finally { ev.target.value = ''; }
     attempt('copy-msg', () => {
       const incoming = fromCsv(text); load();
       const mine = new Map(rows.map((r) => [r.id, r])), added = new Map(); let different = 0;
