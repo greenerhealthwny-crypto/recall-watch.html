@@ -32,7 +32,11 @@ button:hover,.file:hover{background:var(--a800);color:#fff}
 :focus-visible,.file:focus-within{outline:3px solid var(--a700);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .msg{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--g200);color:#272e1b}.msg.bad{background:var(--a200);color:var(--a800)}
-.msg:empty{display:none}
+.msg:empty,.tip:empty{display:none}
+.tip{margin:0;padding:10px 14px;border-radius:14px;background:var(--n200);font-size:13.5px}
+.todo{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--a200);color:var(--a800);font-size:13.5px}
+.lotcheck{margin-top:14px;padding:4px 14px;border-radius:14px;background:var(--g200)}
+.notes{margin-top:20px}.notes h3{font:700 15px/1.3 var(--body);margin:0 0 4px}.notes .cols{margin-top:0}.notes p{font-size:14.5px}
 .entry{background:var(--n100);border-radius:20px;padding:14px 16px;margin-top:12px;overflow-wrap:anywhere}
 .tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--n200);color:var(--n700)}
 .tag.problem{background:var(--a200);color:var(--a800)}.tag.harvested{background:var(--g200);color:#3d472b}
@@ -57,12 +61,16 @@ ul{margin:0 0 12px;padding-left:20px}.sub{font-weight:700;margin:12px 0 4px}
       <div class="grid">
         <label>Date<input type="date" name="date" required></label>
         <label>What happened<select name="activity" required></select></label>
+        <p class="tip full" id="tip" aria-live="polite"></p>
         <label>Crop<input name="crop" autocomplete="off" list="crops"></label>
         <label>Location<input name="location" autocomplete="off" list="places" placeholder="bay 2"></label>
         <label>Amount<input name="amount" inputmode="decimal" autocomplete="off"></label>
         <label>Unit<input name="unit" autocomplete="off" list="units" placeholder="trays, lb, cases"></label>
         <label class="full">Lot<input name="lot" autocomplete="off" list="lots"></label>
         <label class="full">Notes<textarea name="notes" placeholder="For shipments, write who it went to"></textarea></label>
+        <label class="full">What was done about it<input name="action_taken" autocomplete="off" placeholder="For problems, failed tests, holds and warnings"></label>
+        <label>Your initials<input name="initials" autocomplete="off" maxlength="10"></label>
+        <label>Time (blank means now)<input type="time" name="time"></label>
       </div>
       <details id="more"><summary>Readings, sprays and variety</summary>
         <div class="grid">
@@ -82,6 +90,7 @@ ul{margin:0 0 12px;padding-left:20px}.sub{font-weight:700;margin:12px 0 4px}
     <datalist id="crops"></datalist><datalist id="places"></datalist><datalist id="units"></datalist><datalist id="lots"></datalist>
   </section>
   <div class="stack">
+    <section class="card" id="todo" aria-label="To follow up" hidden></section>
     <section class="card" aria-labelledby="week-title"><h2 id="week-title">Last 7 days</h2><div id="week"></div></section>
     <section class="card" aria-labelledby="find-title">
       <h2 id="find-title">Find entries</h2>
@@ -89,6 +98,7 @@ ul{margin:0 0 12px;padding-left:20px}.sub{font-weight:700;margin:12px 0 4px}
         <label>Lot (exact)<input id="lot" autocomplete="off" list="lots"></label>
         <label>Any word<input id="text" type="search" autocomplete="off"></label>
       </div>
+      <div id="lot-check" class="lotcheck" role="status" hidden></div>
       <p class="muted" id="count" role="status" style="margin:14px 0 0"></p>
       <div id="list"></div>
       <button type="button" class="ghost" id="all" style="margin-top:14px" hidden>Show all</button>
@@ -102,6 +112,29 @@ ul{margin:0 0 12px;padding-left:20px}.sub{font-weight:700;margin:12px 0 4px}
     </section>
   </div>
 </main>
+<section class="card notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">Food safety notes for growers</h2>
+  <div class="cols"><div>
+    <h3>Before harvest</h3>
+    <p>Look over the growing area and the crop. Do not pick produce with droppings on it, or produce likely to be contaminated. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-112/subpart-I/section-112.83">Animal rules</a></p>
+    <h3>Water</h3>
+    <p>Water that touches produce during or after harvest, or that washes hands then, must have no detectable generic E. coli in 100 mL. Untreated surface water cannot be used for this. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-112/subpart-E/section-112.44">Water rules</a></p>
+    <h3>Raw manure</h3>
+    <p>FDA has not set its own waiting time yet. It does not object to the organic standard: 120 days before harvest if the crop touches soil, 90 days if it does not. <a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/raw-manure-under-fsma-final-rule-produce-safety">FDA on raw manure</a></p>
+    <h3>Washing</h3>
+    <p>In a wash tank, germs from one dirty leaf can move to clean ones, and a later wash cannot undo it. Sanitizer in the water is there to stop that spread. <a href="https://www.ars.usda.gov/oc/utm/keeping-bagged-leafy-greens-safe-and-nutritious-for-human-consumption/">USDA research</a></p>
+  </div><div>
+    <h3>Cooling</h3>
+    <p>At 41 °F or below, E. coli O157:H7 barely grows, but it can survive. Listeria can still grow in the cold, so clean coolers matter too. <a href="https://www.fda.gov/food/retail-food-industryregulatory-assistance-training/program-information-manual-retail-food-protection-recommendations-temperature-control-cut-leafy">FDA on cut leafy greens</a></p>
+    <h3>Cleaning</h3>
+    <p>Remove dirt, wash with detergent, rinse, then sanitize at the strength on the label and let it air dry.</p>
+    <h3>Records</h3>
+    <p>Under the Produce Safety Rule, required records include the farm name and location, the date and time, and the initials or signature of whoever did the work. Keep them at least 2 years. This page does not record your farm name or a supervisor's review. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-112/subpart-O">Record rules</a></p>
+    <h3>Tracing</h3>
+    <p>FDA's traceability rule covers fresh leafy greens, most fresh herbs, tomatoes, peppers, cucumbers, melons and sprouts. FDA will not enforce it before July 20, 2028. <a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/food-traceability-list">Food list</a> · <a href="https://www.fda.gov/food/food-safety-modernization-act-fsma/frequently-asked-questions-fsma-food-traceability-rule">FDA questions and answers</a></p>
+  </div></div>
+  <p class="muted">Checked December 2026. Which rules apply depends on your farm's size and what you grow. These notes are for learning, and are not legal advice. If you cut, cook or process food, different rules can apply.</p>
+</section>
 <p class="muted" style="margin-top:26px">A private notebook, not a compliance system. It does not check recalls or tell you whether food may be eaten. If you suspect contamination, contact your buyer and your state agriculture department.</p>
 </div>
 <script src="crop-log.js"></script>

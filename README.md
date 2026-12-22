@@ -33,6 +33,10 @@ visitor's browser (`localStorage`) and are never sent anywhere. **This repositor
 do not commit downloaded crop log files.** The CSV columns match the crop-log plugin for
 Claude, so change both together. It does not check entries against recalls.
 
+It also flags open follow-ups (problems, failed water tests, holds, harvests soon after raw
+manure) and carries short food safety notes with links to their sources. Recheck those notes
+against FDA and eCFR when rules change; they say when they were last checked.
+
 ## Deliberate copy constraints
 
 Carried over from the spec, and worth preserving in any real build:
