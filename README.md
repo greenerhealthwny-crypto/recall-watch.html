@@ -3,7 +3,7 @@
 An iOS-shaped prototype for a consumer food-recall app: browse USDA/FDA recalls, see
 what to do about them, and get ranked substitute products.
 
-**This is a design prototype, not a shipping app.** All recall data is hardcoded. See
+**This is a design prototype, not a shipping app.** All recall data is hardcoded (the crop log is the exception; see below). See
 `Recall Watch Build Spec.dc.html` for what a real build requires.
 
 **Live demo:** https://greenerhealthwny-crypto.github.io/recall-watch.html/
@@ -17,6 +17,7 @@ what to do about them, and get ranked substitute products.
 | `Recall Watch.dc.html` | Source design component. Needs `support.js`, `ios-frame.jsx`, and `_ds/`. |
 | `Recall Watch Build Spec.dc.html` | Printable 10-section build specification. |
 | `_ds/` | The Organic design system (tokens + component bundle). |
+| `crop-log/` | A working crop log for growers, linked from the home page. |
 
 ## The prototype
 
@@ -24,6 +25,13 @@ Opens on onboarding (3 steps → allergen picks → notification opt-in). Skip l
 
 Interactive: recall cards, filter chips, search, bottom tabs, detail → ranked swaps,
 pantry → barcode scan (with a "simulate a scan" verdict sheet) → returns map.
+
+## Crop log
+
+`crop-log/index.html` is a real tool, not part of the prototype. Entries are kept in the
+visitor's browser (`localStorage`) and are never sent anywhere. **This repository is public:
+do not commit downloaded crop log files.** The CSV columns match the crop-log plugin for
+Claude, so change both together. It does not check entries against recalls.
 
 ## Deliberate copy constraints
 

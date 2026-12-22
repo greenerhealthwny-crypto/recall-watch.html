@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Log — Recall Watch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Tokens from the Organic design system in ../_ds */
+:root{--bg:#f5ead8;--surface:#ebddc5;--text:#201e1d;--accent:#c67139;--n100:#f9f4ed;--n200:#eee7db;--n700:#645c50;
+--a200:#ffe1d0;--a700:#8c491a;--a800:#643312;--g200:#e1eecc;--g700:#56633f;--line:color-mix(in srgb,#201e1d 16%,transparent);
+--muted:#645c50;--head:"Caprasimo",Georgia,serif;--body:"Figtree",system-ui,sans-serif;
+--shadow:0 1px 2px color-mix(in srgb,#2e2b25 14%,transparent)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--surface);color:var(--text);font:400 15px/1.5 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.015em;margin:0}
+h1{font-size:34px;line-height:1.1;margin:14px 0 8px}h2{font-size:21px;line-height:1.2;margin-bottom:14px}
+a{color:var(--a700);text-underline-offset:3px}p{margin:0 0 12px}.muted{color:var(--muted);font-size:13.5px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start;margin-top:22px}
+.stack{display:grid;gap:20px;min-width:0}
+.card{background:var(--bg);border-radius:28px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;min-width:0}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--text) 45%,transparent);border-radius:14px;background:var(--n100);color:var(--text);font:400 16px/1.3 var(--body)}
+textarea{min-height:72px;resize:vertical}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--a700);padding:6px 0}
+button,.file{display:inline-block;cursor:pointer;border:1px solid transparent;border-radius:999px;padding:11px 18px;font:400 14px/1.2 var(--head);background:var(--a700);color:#fff}
+button:hover,.file:hover{background:var(--a800);color:#fff}
+.ghost{background:transparent;color:var(--a700);border-color:color-mix(in srgb,var(--a700) 45%,transparent)}
+.small{padding:7px 12px;font:600 12.5px/1.2 var(--body)}
+:focus-visible,.file:focus-within{outline:3px solid var(--a700);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--g200);color:#272e1b}.msg.bad{background:var(--a200);color:var(--a800)}
+.msg:empty{display:none}
+.entry{background:var(--n100);border-radius:20px;padding:14px 16px;margin-top:12px;overflow-wrap:anywhere}
+.tag{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--n200);color:var(--n700)}
+.tag.problem{background:var(--a200);color:var(--a800)}.tag.harvested{background:var(--g200);color:#3d472b}
+.what{font-family:var(--head);font-size:17px;margin:7px 0 2px}.entry .row{margin-top:10px}
+ul{margin:0 0 12px;padding-left:20px}.sub{font-weight:700;margin:12px 0 4px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 14px 50px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="../index.html">← Recall Watch</a>
+  <h1>Crop log</h1>
+  <p>Write down what happened today. Look up any lot later.</p>
+  <p class="muted">Entries stay in this browser. They are not sent anywhere or saved to GitHub. Clearing your browser data erases them, so download a copy often.</p>
+</header>
+<main class="cols">
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">New entry</h2>
+    <form id="form" novalidate>
+      <div class="grid">
+        <label>Date<input type="date" name="date" required></label>
+        <label>What happened<select name="activity" required></select></label>
+        <label>Crop<input name="crop" autocomplete="off" list="crops"></label>
+        <label>Location<input name="location" autocomplete="off" list="places" placeholder="bay 2"></label>
+        <label>Amount<input name="amount" inputmode="decimal" autocomplete="off"></label>
+        <label>Unit<input name="unit" autocomplete="off" list="units" placeholder="trays, lb, cases"></label>
+        <label class="full">Lot<input name="lot" autocomplete="off" list="lots"></label>
+        <label class="full">Notes<textarea name="notes" placeholder="For shipments, write who it went to"></textarea></label>
+      </div>
+      <details id="more"><summary>Readings, sprays and variety</summary>
+        <div class="grid">
+          <label>pH<input name="ph" inputmode="decimal" autocomplete="off"></label>
+          <label>EC (mS/cm)<input name="ec_ms_cm" inputmode="decimal" autocomplete="off"></label>
+          <label>Temperature<input name="temperature" inputmode="decimal" autocomplete="off"></label>
+          <label>Temperature unit<select name="temperature_unit"><option value="F">°F</option><option value="C">°C</option></select></label>
+          <label>Humidity (%)<input name="humidity_percent" inputmode="decimal" autocomplete="off"></label>
+          <label>Variety<input name="variety" autocomplete="off"></label>
+          <label>Product applied<input name="product" autocomplete="off"></label>
+          <label>Rate<input name="rate" autocomplete="off"></label>
+        </div>
+      </details>
+      <div class="row" style="margin-top:16px"><button id="save">Save entry</button><button type="button" class="ghost" id="cancel" hidden>Cancel</button></div>
+      <p class="msg" id="form-msg" role="status"></p>
+    </form>
+    <datalist id="crops"></datalist><datalist id="places"></datalist><datalist id="units"></datalist><datalist id="lots"></datalist>
+  </section>
+  <div class="stack">
+    <section class="card" aria-labelledby="week-title"><h2 id="week-title">Last 7 days</h2><div id="week"></div></section>
+    <section class="card" aria-labelledby="find-title">
+      <h2 id="find-title">Find entries</h2>
+      <div class="grid">
+        <label>Lot (exact)<input id="lot" autocomplete="off" list="lots"></label>
+        <label>Any word<input id="text" type="search" autocomplete="off"></label>
+      </div>
+      <p class="muted" id="count" role="status" style="margin:14px 0 0"></p>
+      <div id="list"></div>
+      <button type="button" class="ghost" id="all" style="margin-top:14px" hidden>Show all</button>
+    </section>
+    <section class="card" aria-labelledby="copy-title">
+      <h2 id="copy-title">Keep a copy</h2>
+      <p>Download your log as a spreadsheet file. The crop log plugin for Claude reads the same file.</p>
+      <div class="row"><button type="button" id="export">Download log</button>
+        <label class="file ghost" style="font:400 14px/1.2 var(--head)">Add entries from a file<input class="visually-hidden" type="file" id="import" accept=".csv,text/csv"></label></div>
+      <p class="msg" id="copy-msg" role="status"></p>
+    </section>
+  </div>
+</main>
+<p class="muted" style="margin-top:26px">A private notebook, not a compliance system. It does not check recalls or tell you whether food may be eaten. If you suspect contamination, contact your buyer and your state agriculture department.</p>
+</div>
+<script src="crop-log.js"></script>
+</body>
+</html>
